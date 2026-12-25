@@ -1,0 +1,485 @@
+{
+  "source": {
+    "fileKey": "local-converged",
+    "page": "图标组件库",
+    "frameId": "22537:16594"
+  },
+  "count": 79,
+  "missing": [],
+  "icons": [
+    {
+      "nodeId": "21260:1135",
+      "name": "新增",
+      "group": "按钮",
+      "file": "assets/icons/按钮/01-新增.svg"
+    },
+    {
+      "nodeId": "21260:1144",
+      "name": "删除",
+      "group": "按钮",
+      "file": "assets/icons/按钮/02-删除.svg"
+    },
+    {
+      "nodeId": "21260:1151",
+      "name": "修改",
+      "group": "按钮",
+      "file": "assets/icons/按钮/03-修改.svg"
+    },
+    {
+      "nodeId": "21260:1158",
+      "name": "查看",
+      "group": "按钮",
+      "file": "assets/icons/按钮/04-查看.svg"
+    },
+    {
+      "nodeId": "21260:1170",
+      "name": "导入",
+      "group": "按钮",
+      "file": "assets/icons/业务与其他/应收导入.svg"
+    },
+    {
+      "nodeId": "21260:1182",
+      "name": "导出",
+      "group": "按钮",
+      "file": "assets/icons/按钮/06-导出.svg"
+    },
+    {
+      "nodeId": "21260:1190",
+      "name": "上传",
+      "group": "按钮",
+      "file": "assets/icons/按钮/07-上传.svg"
+    },
+    {
+      "nodeId": "21260:1200",
+      "name": "批量",
+      "group": "按钮",
+      "file": "assets/icons/按钮/08-批量.svg"
+    },
+    {
+      "nodeId": "21260:1207",
+      "name": "警告, 风格=面性",
+      "group": "状态",
+      "file": "assets/icons/状态/09-警告, 风格=面性.svg"
+    },
+    {
+      "nodeId": "21260:1213",
+      "name": "信息, 风格=面性",
+      "group": "状态",
+      "file": "assets/icons/状态/10-信息, 风格=面性.svg"
+    },
+    {
+      "nodeId": "21260:1219",
+      "name": "疑问, 风格=面性",
+      "group": "状态",
+      "file": "assets/icons/状态/11-疑问, 风格=面性.svg"
+    },
+    {
+      "nodeId": "21260:1225",
+      "name": "正确, 风格=面性",
+      "group": "状态",
+      "file": "assets/icons/状态/12-正确, 风格=面性.svg"
+    },
+    {
+      "nodeId": "21260:1231",
+      "name": "错误, 风格=面性",
+      "group": "状态",
+      "file": "assets/icons/状态/13-错误, 风格=面性.svg"
+    },
+    {
+      "nodeId": "21260:1239",
+      "name": "上涨, 风格=面性",
+      "group": "状态",
+      "file": "assets/icons/状态/13-上涨, 风格=面性.svg"
+    },
+    {
+      "nodeId": "21260:1247",
+      "name": "下降, 风格=面性",
+      "group": "状态",
+      "file": "assets/icons/状态/14-下降, 风格=面性.svg"
+    },
+    {
+      "nodeId": "21296:849",
+      "name": "信息, 风格=线性",
+      "group": "状态",
+      "file": "assets/icons/状态/15-信息, 风格=线性.svg"
+    },
+    {
+      "nodeId": "21296:854",
+      "name": "警告, 风格=线性",
+      "group": "状态",
+      "file": "assets/icons/状态/16-警告, 风格=线性.svg"
+    },
+    {
+      "nodeId": "21296:859",
+      "name": "疑问, 风格=线性",
+      "group": "状态",
+      "file": "assets/icons/状态/17-疑问, 风格=线性.svg"
+    },
+    {
+      "nodeId": "21260:1251",
+      "name": "箭头-上",
+      "group": "箭头",
+      "file": "assets/icons/箭头/18-箭头-上.svg"
+    },
+    {
+      "nodeId": "21260:1254",
+      "name": "箭头-下",
+      "group": "箭头",
+      "file": "assets/icons/箭头/19-箭头-下.svg"
+    },
+    {
+      "nodeId": "21260:1257",
+      "name": "箭头-左",
+      "group": "箭头",
+      "file": "assets/icons/箭头/20-箭头-左.svg"
+    },
+    {
+      "nodeId": "21260:1260",
+      "name": "箭头-右",
+      "group": "箭头",
+      "file": "assets/icons/箭头/21-箭头-右.svg"
+    },
+    {
+      "nodeId": "21260:1263",
+      "name": "多选",
+      "group": "箭头",
+      "file": "assets/icons/箭头/22-多选.svg"
+    },
+    {
+      "nodeId": "21260:1266",
+      "name": "上",
+      "group": "箭头",
+      "file": "assets/icons/箭头/18-箭头-上.svg"
+    },
+    {
+      "nodeId": "21260:1269",
+      "name": "下",
+      "group": "箭头",
+      "file": "assets/icons/箭头/19-箭头-下.svg"
+    },
+    {
+      "nodeId": "21260:1272",
+      "name": "左",
+      "group": "箭头",
+      "file": "assets/icons/箭头/20-箭头-左.svg"
+    },
+    {
+      "nodeId": "21260:1275",
+      "name": "右",
+      "group": "箭头",
+      "file": "assets/icons/箭头/21-箭头-右.svg"
+    },
+    {
+      "nodeId": "21260:1278",
+      "name": "排序",
+      "group": "箭头",
+      "file": "assets/icons/箭头/27-排序.svg"
+    },
+    {
+      "nodeId": "21265:1104",
+      "name": "添加",
+      "group": "操作",
+      "file": "assets/icons/操作/28-添加.svg"
+    },
+    {
+      "nodeId": "21265:1108",
+      "name": "减少",
+      "group": "操作",
+      "file": "assets/icons/操作/29-减少.svg"
+    },
+    {
+      "nodeId": "21265:1118",
+      "name": "上传",
+      "group": "操作",
+      "file": "assets/icons/按钮/07-上传.svg"
+    },
+    {
+      "nodeId": "21265:1124",
+      "name": "下载",
+      "group": "操作",
+      "file": "assets/icons/操作/31-下载.svg"
+    },
+    {
+      "nodeId": "21265:1129",
+      "name": "加号",
+      "group": "操作",
+      "file": "assets/icons/操作/32-加号.svg"
+    },
+    {
+      "nodeId": "21265:1132",
+      "name": "减号",
+      "group": "操作",
+      "file": "assets/icons/操作/33-减号.svg"
+    },
+    {
+      "nodeId": "21265:1137",
+      "name": "关闭",
+      "group": "操作",
+      "file": "assets/icons/操作/34-关闭.svg"
+    },
+    {
+      "nodeId": "21265:1148",
+      "name": "删除",
+      "group": "操作",
+      "file": "assets/icons/按钮/02-删除.svg"
+    },
+    {
+      "nodeId": "21265:1154",
+      "name": "搜索",
+      "group": "操作",
+      "file": "assets/icons/操作/36-搜索.svg"
+    },
+    {
+      "nodeId": "21267:7494",
+      "name": "上传附件",
+      "group": "操作",
+      "file": "assets/icons/操作/37-上传附件.svg"
+    },
+    {
+      "nodeId": "21263:1248",
+      "name": "全屏",
+      "group": "操作",
+      "file": "assets/icons/操作/38-全屏.svg"
+    },
+    {
+      "nodeId": "22029:8867",
+      "name": "弹窗关闭",
+      "group": "操作",
+      "file": "assets/icons/操作/39-弹窗关闭.svg"
+    },
+    {
+      "nodeId": "21267:1124",
+      "name": "发起预约",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/40-发起预约.svg"
+    },
+    {
+      "nodeId": "21267:1141",
+      "name": "无案归档",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/41-无案归档.svg"
+    },
+    {
+      "nodeId": "21267:1164",
+      "name": "合并商铺",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/42-合并商铺.svg"
+    },
+    {
+      "nodeId": "21267:1183",
+      "name": "审核",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/43-审核.svg"
+    },
+    {
+      "nodeId": "21267:1206",
+      "name": "密码",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/44-密码.svg"
+    },
+    {
+      "nodeId": "21267:1223",
+      "name": "忽略",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/忽略.svg"
+    },
+    {
+      "nodeId": "21267:1226",
+      "name": "计数器",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/45-计数器.svg"
+    },
+    {
+      "nodeId": "21267:1249",
+      "name": "批量禁用",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/46-批量禁用.svg"
+    },
+    {
+      "nodeId": "21267:1268",
+      "name": "批量启用",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/批量启用.svg"
+    },
+    {
+      "nodeId": "21267:1291",
+      "name": "拆分商铺",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/47-拆分商铺.svg"
+    },
+    {
+      "nodeId": "21267:1308",
+      "name": "绩效报表",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/绩效报表.svg"
+    },
+    {
+      "nodeId": "21267:1319",
+      "name": "单行文本",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/单行文本.svg"
+    },
+    {
+      "nodeId": "21267:1340",
+      "name": "子表单",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/48-子表单.svg"
+    },
+    {
+      "nodeId": "21267:1353",
+      "name": "多行文本",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/49-多行文本.svg"
+    },
+    {
+      "nodeId": "21267:1362",
+      "name": "下拉选择",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/下拉选择.svg"
+    },
+    {
+      "nodeId": "21267:1377",
+      "name": "级连选择",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/级连选择.svg"
+    },
+    {
+      "nodeId": "21267:1392",
+      "name": "单选选框",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/50-单选选框.svg"
+    },
+    {
+      "nodeId": "21267:1405",
+      "name": "多选选框",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/多选选框.svg"
+    },
+    {
+      "nodeId": "21267:1418",
+      "name": "开关",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/开关.svg"
+    },
+    {
+      "nodeId": "21267:1433",
+      "name": "滑块",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/滑块.svg"
+    },
+    {
+      "nodeId": "21267:1436",
+      "name": "评分",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/评分.svg"
+    },
+    {
+      "nodeId": "21267:1455",
+      "name": "日期时间",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/日期时间.svg"
+    },
+    {
+      "nodeId": "21267:1474",
+      "name": "颜色选择",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/颜色选择.svg"
+    },
+    {
+      "nodeId": "21267:1489",
+      "name": "组容器",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/组容器.svg"
+    },
+    {
+      "nodeId": "21267:1495",
+      "name": "按钮",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/按钮.svg"
+    },
+    {
+      "nodeId": "21267:1512",
+      "name": "账单导入",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/账单导入.svg"
+    },
+    {
+      "nodeId": "21267:1519",
+      "name": "选择",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/下拉选择.svg"
+    },
+    {
+      "nodeId": "21267:1540",
+      "name": "品类分类",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/品类分类.svg"
+    },
+    {
+      "nodeId": "21267:1559",
+      "name": "行容器",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/行容器.svg"
+    },
+    {
+      "nodeId": "21267:1572",
+      "name": "同步",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/同步.svg"
+    },
+    {
+      "nodeId": "21267:1587",
+      "name": "应收导入",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/应收导入.svg"
+    },
+    {
+      "nodeId": "21267:1591",
+      "name": "台账预览",
+      "group": "业务与其他",
+      "file": "assets/icons/业务与其他/台账预览.svg"
+    },
+    {
+      "nodeId": "21280:768",
+      "name": "日历",
+      "group": "表单",
+      "file": "assets/icons/表单/日历.svg"
+    },
+    {
+      "nodeId": "21280:771",
+      "name": "复制",
+      "group": "表单",
+      "file": "assets/icons/表单/复制.svg"
+    },
+    {
+      "nodeId": "21280:774",
+      "name": "时间",
+      "group": "表单",
+      "file": "assets/icons/业务与其他/日期时间.svg"
+    },
+    {
+      "nodeId": "21280:777",
+      "name": "图片",
+      "group": "表单",
+      "file": "assets/icons/表单/图片.svg"
+    },
+    {
+      "nodeId": "21280:780",
+      "name": "筛选",
+      "group": "表单",
+      "file": "assets/icons/表单/筛选.svg"
+    },
+    {
+      "nodeId": "21280:783",
+      "name": "金额",
+      "group": "表单",
+      "file": "assets/icons/表单/金额.svg"
+    },
+    {
+      "nodeId": "21607:11703",
+      "name": "搜索",
+      "group": "表单",
+      "file": "assets/icons/操作/36-搜索.svg"
+    }
+  ]
+}

@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DesignAI 商管平台 · 使用说明 v0.2</title>
+  <style>
+    :root {
+      --color-primary: #005cf8;
+      --color-primary-hover: #2776fb;
+      --color-primary-pressed: #1250cd;
+      --color-primary-soft: #e5eefe;
+      --color-primary-ring: rgba(0, 92, 248, 0.12);
+      --color-navy: #353b5e;
+      --color-canvas: #f3f5f9;
+      --color-surface: #ffffff;
+      --color-surface-muted: #f7f8fb;
+      --color-line: #e9ebf2;
+      --color-line-strong: #d4d6dc;
+      --color-ink-1: rgba(0, 0, 0, 0.85);
+      --color-ink-2: rgba(0, 0, 0, 0.65);
+      --color-ink-3: #7e8c9c;
+      --color-success: #06be32;
+      --color-success-soft: rgba(6, 190, 50, 0.1);
+      --color-success-ink: #048a24;
+      --color-warning: #ff7b00;
+      --color-warning-soft: rgba(255, 123, 0, 0.1);
+      --color-warning-ink: #c25e00;
+      --shadow-card: 0 2px 10px rgba(26, 34, 51, 0.04);
+      --shadow-card-hover: 0 6px 20px rgba(26, 34, 51, 0.07);
+      --shadow-nav: 0 1px 0 var(--color-line);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      background: var(--color-canvas);
+      color: var(--color-ink-1);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 22px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Sticky Utility Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-line);
+    }
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: 1120px;
+      height: 56px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+    .brand__logo {
+      width: 30px;
+      height: auto;
+      display: block;
+    }
+    .brand__text {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .brand__name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+      letter-spacing: -0.01em;
+    }
+    .brand__ver {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-ink-3);
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-line);
+    }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topnav::-webkit-scrollbar { display: none; }
+    .topnav a {
+      font-size: 13px;
+      color: var(--color-ink-2);
+      white-space: nowrap;
+      transition: color 140ms ease;
+    }
+    .topnav a:hover { color: var(--color-primary); }
+    .topbar__actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 20px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .btn--primary {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #ffffff;
+    }
+    .btn--primary:hover {
+      background: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+    }
+    .btn--secondary {
+      background: #ffffff;
+      border-color: var(--color-line-strong);
+      color: var(--color-ink-1);
+    }
+    .btn--secondary:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: rgba(0, 92, 248, 0.04);
+    }
+    .btn--lg {
+      height: 38px;
+      padding: 0 18px;
+      font-size: 14px;
+    }
+
+    /* Main Container */
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      padding: 36px 40px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #ffffff 0%, #ffffff 58%, #f5f9ff 100%);
+      border: 1px solid var(--color-line);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #005cf8 0%, #1dc9f5 100%);
+    }
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .hero__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 38px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--color-ink-1);
+    }
+    .hero__lead {
+      margin: 12px 0 0;
+      font-size: 15px;
+      line-height: 25px;
+      color: var(--color-ink-2);
+    }
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-line);
+      font-size: 12px;
+      color: var(--color-ink-2);
+    }
+    .meta-chip svg {
+      width: 13px;
+      height: 13px;
+      color: var(--color-navy);
+      flex: none;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid var(--color-line);
+      box-shadow: 0 1px 4px rgba(26, 34, 51, 0.03);
+    }
+    .stat-card__label {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--color-ink-2);
+    }
+    .stat-card__value {
+      margin-top: 4px;
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-navy);
+      letter-spacing: -0.02em;
+    }
+    .stat-card__value.is-primary { color: var(--color-primary); }
+    .stat-card__sub {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--color-ink-3);
+    }
+
+    /* Section Card Shell */
+    .section {
+      padding: 28px 32px;
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 76px;
+    }
+    .section__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .section__title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .section__head h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .section__desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--color-ink-3);
+    }
+
+    /* 01 Positioning vs Boundary */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .compare-box {
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-line);
+      background: var(--color-surface-muted);
+    }
+    .compare-box.is-yes {
+      border-top: 3px solid var(--color-success);
+      background: linear-gradient(180deg, rgba(6, 190, 50, 0.03) 0%, #ffffff 36%);
+    }
+    .compare-box.is-no {
+      border-top: 3px solid var(--color-warning);
+      background: linear-gradient(180deg, rgba(255, 123, 0, 0.03) 0%, #ffffff 36%);
+    }
+    .compare-box__head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .compare-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .compare-box.is-yes .compare-badge {
+      background: var(--color-success-soft);
+      color: var(--color-success-ink);
+    }
+    .compare-box.is-no .compare-badge {
+      background: var(--color-warning-soft);
+      color: var(--color-warning-ink);
+    }
+    .compare-box__head strong {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .bullet-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--color-ink-2);
+    }
+    .bullet-list li strong {
+      color: var(--color-ink-1);
+      font-weight: 600;
+    }
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-line-strong);
+    }
+    .compare-box.is-yes .bullet-list li::before { background: var(--color-success); }
+    .compare-box.is-no .bullet-list li::before { background: var(--color-warning); }
+
+    /* 02 Mechanism Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      position: relative;
+    }
+    .flow-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-line);
+      background: #ffffff;
+    }
+    .flow-step__idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .flow-step h3 {
+      margin: 2px 0 0;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .flow-step p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--color-ink-2);
+    }
+    .flow-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 26px;
+      width: 8px;
+      height: 8px;
+      border-top: 1.5px solid var(--color-line-strong);
+      border-right: 1.5px solid var(--color-line-strong);
+      transform: rotate(45deg);
+      z-index: 2;
+    }
+
+    .gate-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--color-line);
+    }
+    .gate-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-muted);
+    }
+    .gate-tag {
+      flex: none;
+      height: 20px;
+      line-height: 20px;
+      padding: 0 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .gate-tag.is-required {
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+    .gate-tag.is-optional {
+      background: #e9ebf2;
+      color: var(--color-navy);
+    }
+    .gate-item p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--color-ink-2);
+    }
+    .gate-item strong { color: var(--color-ink-1); font-weight: 600; }
+
+    /* 03 Prototypes Grid */
+    .proto-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .proto-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-line);
+      background: #ffffff;
+      transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    }
+    .proto-card:hover {
+      border-color: rgba(0, 92, 248, 0.35);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-1px);
+    }
+    .proto-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .proto-card__title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .proto-card__title strong {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .proto-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 4px;
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-line);
+      font-size: 11px;
+      color: var(--color-navy);
+      white-space: nowrap;
+    }
+    .proto-link {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+    .proto-link:hover { text-decoration: underline; }
+    .proto-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--color-ink-2);
+    }
+
+    .edge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-line);
+    }
+    .edge-strip__label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-navy);
+      margin-right: 4px;
+    }
+    .edge-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid var(--color-line);
+      font-size: 12px;
+      color: var(--color-ink-2);
+    }
+
+    /* 04 Limitations */
+    .limit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .limit-item {
+      display: flex;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-line);
+      background: var(--color-surface-muted);
+    }
+    .limit-item.is-wide { grid-column: 1 / -1; }
+    .limit-item__num {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--color-warning-soft);
+      color: var(--color-warning-ink);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+    .limit-item h3 {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .limit-item p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--color-ink-2);
+    }
+
+    /* 05 Roadmap */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .roadmap-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-line);
+      background: #ffffff;
+    }
+    .prio {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .prio.is-p0 { background: var(--color-primary-soft); color: var(--color-primary); }
+    .prio.is-p1 { background: #eef1f7; color: var(--color-navy); }
+    .prio.is-p2 { background: var(--color-surface-muted); color: var(--color-ink-3); border: 1px solid var(--color-line); }
+    .roadmap-card h3 {
+      margin: 2px 0 0;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .roadmap-card p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--color-ink-2);
+    }
+
+    /* 06 Onboarding */
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-line);
+      background: #ffffff;
+    }
+    .step-item__badge {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--color-navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-item h3 {
+      margin: 0;
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .step-item p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--color-ink-2);
+    }
+
+    .cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, #f0f6ff 0%, #f7faff 100%);
+      border: 1px solid #d4e4ff;
+    }
+    .cta-bar strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .cta-bar span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--color-ink-2);
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--color-ink-3);
+    }
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(53, 59, 94, 0.06);
+      color: var(--color-navy);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    /* 02 Light Architecture Diagram */
+    .arch-box {
+      margin-bottom: 16px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: #f8faff;
+      border: 1px solid #dfe8f6;
+      overflow-x: auto;
+    }
+    .arch-box svg {
+      display: block;
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+    }
+
+    /* 06 Quickref (Launch + AI First Prompt + Directory Summary) */
+    .quickref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .quickref-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-line);
+      background: var(--color-surface-muted);
+    }
+    .quickref-card h3 {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .quickref-line {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--color-ink-2);
+    }
+    .cmd-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      border: 1px solid #d4e4ff;
+      font-size: 12.5px;
+      color: var(--color-ink-1);
+    }
+    .cmd-pill__text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--color-navy);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .btn-copy-inline {
+      flex: none;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 4px;
+      border: 1px solid var(--color-line-strong);
+      background: #ffffff;
+      color: var(--color-ink-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .btn-copy-inline:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+    .btn-copy-inline.is-copied {
+      border-color: rgba(6, 190, 50, 0.35);
+      background: var(--color-success-soft);
+      color: var(--color-success-ink);
+    }
+    .dir-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .dir-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--color-ink-2);
+    }
+    .dir-badge {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+    .dir-badge.is-human {
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+    .dir-badge.is-ai {
+      background: #eef1f7;
+      color: var(--color-navy);
+    }
+    .dir-badge.is-eng {
+      background: var(--color-success-soft);
+      color: var(--color-success-ink);
+    }
+
+    /* Offline file:// link guard modal */
+    .offline-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.34);
+    }
+    .offline-modal-backdrop.is-open { display: flex; }
+    .offline-modal {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.16);
+      overflow: hidden;
+    }
+    .offline-modal__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .offline-modal__head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .offline-modal__close {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--color-ink-3);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .offline-modal__close:hover {
+      background: var(--color-surface-muted);
+      color: var(--color-ink-1);
+    }
+    .offline-modal__body {
+      padding: 16px 20px;
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--color-ink-2);
+    }
+    .offline-modal__body p { margin: 0 0 10px; }
+    .offline-modal__steps {
+      margin: 0 0 10px;
+      padding: 12px 14px;
+      background: #f0f6ff;
+      border: 1px solid #d6e6ff;
+      border-radius: var(--radius-sm);
+      color: #1f3b66;
+    }
+    .offline-modal__steps div + div { margin-top: 6px; }
+    .offline-modal__steps code {
+      background: #ffffff;
+      border: 1px solid #d6e6ff;
+      color: #0b4fd6;
+    }
+    .offline-modal__url {
+      font-size: 12px;
+      color: var(--color-ink-3);
+      word-break: break-all;
+    }
+    .offline-modal__foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--color-line);
+      background: var(--color-surface-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 24px; }
+      .flow-grid, .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-step::after { display: none; }
+      .topnav { display: none; }
+    }
+    @media (max-width: 680px) {
+      .page { padding: 16px 14px 48px; gap: 16px; }
+      .section { padding: 20px 18px; }
+      .compare-grid, .proto-grid, .limit-grid, .steps-list, .quickref-grid, .gate-strip, .flow-grid, .roadmap-grid { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero h1 { font-size: 22px; line-height: 30px; }
+      .topbar__inner { padding: 0 14px; }
+      .brand__ver { display: none; }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #ffffff; }
+      .topbar, .cta-bar .btn, .btn-copy-inline, .offline-modal-backdrop { display: none !important; }
+      .page { max-width: none; padding: 0; gap: 14px; }
+      .hero, .section { box-shadow: none; border-color: #dde1ea; break-inside: avoid; padding: 18px 20px; }
+      .proto-card, .limit-item, .flow-step, .roadmap-card, .step-item { break-inside: avoid; }
+      .proto-link::after { content: " (" attr(data-url) ")"; font-size: 10px; color: #7e8c9c; font-weight: 400; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="./">
+        <svg class="brand__logo" viewBox="0 0 341.333333 174.974359" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M285.513067,27.1845988 C300.010269,43.2540101 298.735742,68.0331464 282.666331,82.5303487 C282.35353,82.8125449 282.0362,83.0896785 281.714463,83.3616416 L199.966014,152.463314 C182.824922,166.952618 157.183419,164.802919 142.694115,147.661826 C142.662411,147.62432 142.630775,147.586756 142.599207,147.549135 C128.119743,130.293181 130.370532,104.566541 147.626486,90.0870765 L227.399891,23.1492416 C244.699453,8.63318598 270.385842,10.4168392 285.513067,27.1845988 Z M152.457159,13.8504502 C166.954361,29.9198616 165.679834,54.6989978 149.610422,69.1962001 C149.297622,69.4783963 148.980292,69.75553 148.658555,70.0274931 L66.9101057,139.129165 C49.7690134,153.618469 24.1275109,151.46877 9.63820687,134.327678 C9.60650292,134.290171 9.57486698,134.252608 9.54329922,134.214987 C-4.93616548,116.959033 -2.68537612,91.2323926 14.5705779,76.7529279 L94.3439831,9.81509309 C111.643545,-4.70096258 137.329934,-2.91730935 152.457159,13.8504502 Z" fill="#005CF8"/>
+          <circle fill="#1DE2FF" cx="302.405907" cy="136.046932" r="38.9274267"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">DesignAI 商管平台</span>
+          <span class="brand__ver">使用说明 v0.2</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="章节导航">
+        <a href="#positioning">定位与边界</a>
+        <a href="#mechanism">工作机制</a>
+        <a href="#capabilities">已验证能力</a>
+        <a href="#limitations">不足与局限</a>
+        <a href="#roadmap">待完善</a>
+        <a href="#onboarding">上手与目录</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button type="button" class="btn btn--secondary" onclick="window.print()">导出 PDF</button>
+        <a class="btn btn--primary" href="./">打开工作台</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Hero -->
+    <section class="hero" aria-label="文档概览">
+      <div>
+        <div class="hero__eyebrow">
+          <span class="hero__dot" aria-hidden="true"></span>
+          <span>CloudAI-IPMP · 产品与设计协作说明</span>
+        </div>
+        <h1>商管平台 AI 原型与<br>设计规范工作台</h1>
+        <p class="hero__lead">
+          基于 IPMP 商管平台设计规范搭建的本地可交互工作台，供产品与设计协作使用。结合明确的业务需求或设计批注，先输出设计方案供确认，再复用统一组件与视觉标准生成可交互的 Web 后台原型，用于方案评审、边界核对与规范沉淀。
+        </p>
+        <div class="hero__meta">
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+            PC Web 后台 · 亮色主题
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+            Vue 2 + Element UI 2.15 + ECharts
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/></svg>
+            静态包约 5.7 MB · 浏览器本地演练数据
+          </span>
+        </div>
+      </div>
+
+      <div class="stat-grid" aria-label="当前设计资产盘点">
+        <div class="stat-card">
+          <span class="stat-card__label">设计变量 Token</span>
+          <span class="stat-card__value is-primary">108</span>
+          <span class="stat-card__sub">色彩 / 字号 / 间距 / 壳层</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">IPMP 共享组件</span>
+          <span class="stat-card__value">42</span>
+          <span class="stat-card__sub">表单 / 表格 / 抽屉 / 壳层</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">规范 SVG 图标</span>
+          <span class="stat-card__value">170</span>
+          <span class="stat-card__sub">82 通用 + 88 左侧导航专属</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">已跑通业务试跑</span>
+          <span class="stat-card__value">4</span>
+          <span class="stat-card__sub">另含 3 套示例</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Positioning -->
+    <section id="positioning" class="section">
+      <div class="section__head">
+        <div>
+          <div class="section__title-wrap">
+            <span class="section__num">01</span>
+            <h2>定位与边界</h2>
+          </div>
+          <p class="section__desc">先对齐它适合解决什么问题、明确不能替代什么，避免产生不切实际的预期。</p>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-box is-yes">
+          <div class="compare-box__head">
+            <span class="compare-badge">核心定位</span>
+            <strong>它是什么</strong>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>可交互的高保真原型工作台：</strong>与项目 Figma 保持同一套视觉语言（配色、4px 栅格间距、字号层级、统一壳层与图标），不是粗糙的线框图。</li>
+            <li><strong>需求口径验证工具：</strong>把文字 PRD 快速落成可点击的界面与状态流转，方便在研发介入前暴露漏项、冲突与边缘态。</li>
+            <li><strong>设计规范沉淀底座：</strong>每次试跑发现的通用问题回写到共享组件与规范文档，后续新页面直接继承。</li>
+          </ul>
+        </div>
+
+        <div class="compare-box is-no">
+          <div class="compare-box__head">
+            <span class="compare-badge">明确边界</span>
+            <strong>它不是什么</strong>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>不是直接上线的生产系统：</strong>不接真实后端接口、数据库、审批引擎与统一权限；数据仅暂存在浏览器本地（<code>localStorage</code>）。</li>
+            <li><strong>不是拖拽式低代码画布：</strong>产出方式为「需求描述 → 设计方案确认 → 复用规范组件生成代码」，而非手工拖控件拼图。</li>
+            <li><strong>不含移动端与暗色主题：</strong>当前仅聚焦 PC Web 后台（亮色主题），不覆盖小程序、App 端及暗色模式。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Mechanism -->
+    <section id="mechanism" class="section">
+      <div class="section__head">
+        <div>
+          <div class="section__title-wrap">
+            <span class="section__num">02</span>
+            <h2>大致工作机制</h2>
+          </div>
+          <p class="section__desc">通过「规范资产底座 + 先方案后页面 + 走查沉淀」三层约束，避免 AI 每次“自由发挥”或样式失控。</p>
+        </div>
+      </div>
+
+      <div class="arch-box">
+        <svg viewBox="0 0 1040 348" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="架构与规范体系示意图">
+          <defs>
+            <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#005cf8"/>
+            </marker>
+            <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8b97aa"/>
+            </marker>
+            <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#048a24"/>
+            </marker>
+          </defs>
+
+          <!-- Row 1: Actors -->
+          <rect x="180" y="14" width="290" height="52" rx="8" fill="#f0f6ff" stroke="#c8ddff" stroke-width="1.2"/>
+          <text x="325" y="36" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#005cf8">产品 / 业务</text>
+          <text x="325" y="55" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#4f5b70">需求要点 · 业务口径 · 验收边界</text>
+
+          <rect x="550" y="14" width="290" height="52" rx="8" fill="#ffffff" stroke="#d8dfec" stroke-width="1.2"/>
+          <text x="695" y="36" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#353b5e">UI 设计师</text>
+          <text x="695" y="55" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#4f5b70">视觉走查 · 规范校准 · 组件验收</text>
+
+          <path d="M 325 66 C 325 84, 420 76, 420 94" stroke="#005cf8" stroke-width="1.3" marker-end="url(#arr-b)"/>
+          <path d="M 695 66 C 695 84, 600 76, 600 94" stroke="#8b97aa" stroke-width="1.3" marker-end="url(#arr-s)"/>
+
+          <!-- Row 2: Light Rule & Skill Hub -->
+          <rect x="180" y="96" width="660" height="54" rx="10" fill="#eef4ff" stroke="#bfd6ff" stroke-width="1.3"/>
+          <rect x="180" y="96" width="4" height="54" rx="2" fill="#005cf8"/>
+          <text x="510" y="119" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#005cf8">AI 协作规则与技能中枢（自动读取）</text>
+          <text x="510" y="138" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#353b5e">AGENTS.md（边界与回写） · domain.md（业务口径） · CloudAI-UI 技能（选型 / 六节方案 / 走查）</text>
+
+          <!-- Dashed Label Divider -->
+          <line x1="26" y1="171" x2="994" y2="171" stroke="#dce2ee" stroke-width="1" stroke-dasharray="4 4"/>
+          <rect x="406" y="161" width="208" height="20" rx="10" fill="#ffffff" stroke="#dce2ee"/>
+          <text x="510" y="175" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#6b778c">按需调用 · 约束视觉与交互一致性</text>
+
+          <!-- Fan-out to 5 Asset Cards -->
+          <path d="M 320 150 C 320 164, 118 162, 118 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+          <path d="M 415 150 C 415 164, 314 162, 314 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+          <path d="M 510 150 L 510 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+          <path d="M 605 150 C 605 164, 706 162, 706 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+          <path d="M 700 150 C 700 164, 902 162, 902 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+
+          <!-- Row 3: 5 Spec & Engineering Asset Cards -->
+          <rect x="26" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+          <text x="118" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">108 设计变量</text>
+          <text x="118" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">色彩 · 字号 · 4px 间距</text>
+
+          <rect x="222" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+          <text x="314" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">42 共享组件</text>
+          <text x="314" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">表单 · 表格 · 抽屉 · 图表</text>
+
+          <rect x="418" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+          <text x="510" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">170 规范图标</text>
+          <text x="510" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">82 通用校准 · 88 导航</text>
+
+          <rect x="614" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+          <text x="706" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">4 套页面规范</text>
+          <text x="706" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">列表/详情/表单/树表 + 3 示例</text>
+
+          <rect x="810" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+          <text x="902" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">自动化回归校验</text>
+          <text x="902" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">文档 · 回归 · UES 按需</text>
+
+          <!-- Down to Delivery Loop -->
+          <path d="M 510 244 L 510 274" stroke="#005cf8" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+          <!-- Row 4: Delivery & Feedback Loop -->
+          <rect x="120" y="278" width="224" height="52" rx="8" fill="#f7f8fb" stroke="#d8dfec" stroke-width="1.2"/>
+          <text x="232" y="300" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">① 六节设计方案</text>
+          <text x="232" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#6b778c">design-spec.md</text>
+
+          <path d="M 344 304 L 394 304" stroke="#005cf8" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+          <rect x="398" y="278" width="224" height="52" rx="8" fill="#f0f6ff" stroke="#b9d4ff" stroke-width="1.2"/>
+          <text x="510" y="300" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#005cf8">② 独立业务试跑区</text>
+          <text x="510" y="319" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#3b6bd6">可交互原型（不污染示例）</text>
+
+          <path d="M 622 304 L 672 304" stroke="#005cf8" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+          <rect x="676" y="278" width="224" height="52" rx="8" fill="#eef8f2" stroke="#bde5ce" stroke-width="1.2"/>
+          <text x="788" y="300" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#048a24">③ 走查修正 &amp; 回写规范</text>
+          <text x="788" y="319" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2f7d5b">沉淀至共享组件与规范文档</text>
+
+          <!-- Dashed Return Loop -->
+          <path d="M 900 304 L 1008 304 C 1014 304, 1017 301, 1017 295 L 1017 225 C 1017 219, 1014 216, 1008 216 L 997 216" stroke="#048a24" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arr-g)"/>
+          <rect x="998" y="250" width="38" height="18" rx="4" fill="#eef8f2" stroke="#bde5ce"/>
+          <text x="1017" y="263" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#048a24">沉淀</text>
+        </svg>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="flow-step__idx">1</span>
+          <h3>填写 6 项需求要点</h3>
+          <p>写明模块、使用人、规则与本期不做；形态、限制与数据选填留空。</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__idx">2</span>
+          <h3>先出六节设计方案</h3>
+          <p>先生成 <code>design-spec.md</code>（结构、字段、组件、状态与验收项）；未明确的口径统一标为「待确认」，不擅自拍板。</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__idx">3</span>
+          <h3>独立目录搭建试跑</h3>
+          <p>方案确认后复用 42 个共享组件、108 个变量和 ECharts 图表生成页面，隔离在「业务试跑」区，不污染通用模板。</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__idx">4</span>
+          <h3>走查修正与规则回写</h3>
+          <p>业务口径修改留在试跑页；通用视觉、间距或交互缺陷同步修复共享组件并回写规范，后续需求自动受益。</p>
+        </div>
+      </div>
+
+      <div class="gate-strip">
+        <div class="gate-item">
+          <span class="gate-tag is-required">常规必跑</span>
+          <p><strong>工程与视觉核验：</strong>每次改动运行文档/链接校验、生产构建、基础模板自动化回归，并在浏览器中对照实际像素与截图走查。</p>
+        </div>
+        <div class="gate-item">
+          <span class="gate-tag is-optional">按需触发</span>
+          <p><strong>UES 六维体验评估：</strong>已接入基础、易用性、一致性、任务、性能、虚拟用户体检能力，当前仅作体验参考，暂不作为每次改动的强制卡点。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Capabilities -->
+    <section id="capabilities" class="section">
+      <div class="section__head">
+        <div>
+          <div class="section__title-wrap">
+            <span class="section__num">03</span>
+            <h2>当前已验证的能力</h2>
+          </div>
+          <p class="section__desc">以下 4 个不同复杂度的试跑样例均已在本地跑通，可直接点击体验实际还原度与交互深度。</p>
+        </div>
+      </div>
+
+      <div class="proto-grid">
+        <article class="proto-card">
+          <div class="proto-card__top">
+            <div class="proto-card__title">
+              <strong>营销活动统筹与核销</strong>
+              <span class="proto-tag">6 视图复合台</span>
+            </div>
+            <a class="proto-link" href="./?page=marketing-hub" data-url="?page=marketing-hub">打开预览 →</a>
+          </div>
+          <p>包含 ECharts 季度预算看板、场地排期甘特/日历视图、立项台账、左右分栏审批工作台、3 步新建向导与全周期详情页，支持 4 类角色视角切换。</p>
+        </article>
+
+        <article class="proto-card">
+          <div class="proto-card__top">
+            <div class="proto-card__title">
+              <strong>招商落位与租费测算</strong>
+              <span class="proto-tag">规则测算</span>
+            </div>
+            <a class="proto-link" href="./?page=leasing-floorplan" data-url="?page=leasing-floorplan">打开预览 →</a>
+          </div>
+          <p>楼层铺位落位矩阵联动铺位档案抽屉，支持多段年递增率与免租期实时测算、预算底价偏离预警及特批流转。</p>
+        </article>
+
+        <article class="proto-card">
+          <div class="proto-card__top">
+            <div class="proto-card__title">
+              <strong>商户销售日报核对</strong>
+              <span class="proto-tag">台账 + 抽屉</span>
+            </div>
+            <a class="proto-link" href="./?page=sales-daily" data-url="?page=sales-daily">打开预览 →</a>
+          </div>
+          <p>顶部指标卡联动筛查列表，支持抽屉内跟进记录留痕、补报登记、差异复核，以及专员编辑与经理只读视角隔离。</p>
+        </article>
+
+        <article class="proto-card">
+          <div class="proto-card__top">
+            <div class="proto-card__title">
+              <strong>巡检管理工作区</strong>
+              <span class="proto-tag">树表 + 配置</span>
+            </div>
+            <a class="proto-link" href="./?page=inspection&amp;section=plans" data-url="?page=inspection&amp;section=plans">打开预览 →</a>
+          </div>
+          <p>验证左树右表联动、动态巡检标准项编辑、多层级关联抽屉与工单执行流程，包含基础自动化回归用例。</p>
+        </article>
+      </div>
+
+      <div class="edge-strip" aria-label="已覆盖的视觉与边缘态能力">
+        <span class="edge-strip__label">已覆盖边缘态：</span>
+        <span class="edge-pill">空态 / 无结果 / 失败</span>
+        <span class="edge-pill">0 值与 -- 空值区分</span>
+        <span class="edge-pill">必填与超限校验</span>
+        <span class="edge-pill">只读状态锁</span>
+        <span class="edge-pill">保存失败保留重试</span>
+        <span class="edge-pill">4px 间距与 20px 图标</span>
+      </div>
+    </section>
+
+    <!-- 04 Limitations -->
+    <section id="limitations" class="section">
+      <div class="section__head">
+        <div>
+          <div class="section__title-wrap">
+            <span class="section__num">04</span>
+            <h2>当前不足与客观局限</h2>
+          </div>
+          <p class="section__desc">如实列出目前阶段的短板，便于在试用前做好配合与范围判断。</p>
+        </div>
+      </div>
+
+      <div class="limit-grid">
+        <div class="limit-item">
+          <span class="limit-item__num">1</span>
+          <div>
+            <h3>业务领域口径沉淀仍很薄</h3>
+            <p>口径库 <code>domain.md</code> 目前仅记录「巡检计划」一条演示规则。招商、合同、财务、营运等正式术语与计算公式尚未沉淀，提需求时仍需写清核心口径，否则 AI 只能标出假设供确认。</p>
+          </div>
+        </div>
+        <div class="limit-item">
+          <span class="limit-item__num">2</span>
+          <div>
+            <h3>复杂页面首版难以“一次到位”</h3>
+            <p>多区块或强信息密度的页面在首版生成后，局部间距亲密性、文案轻重或操作位置通常仍需 1～2 轮设计走查微调，才能收敛到理想视觉品质。</p>
+          </div>
+        </div>
+        <div class="limit-item">
+          <span class="limit-item__num">3</span>
+          <div>
+            <h3>静态包仅支持“体验”，不支持网页自助生成</h3>
+            <p>分发静态构建包（约 5.7 MB）或预览链接时，可以完整点击体验已有样例，但无法直接在网页里输入需求生成新页；发起新试跑仍需在本机 AI 协作环境中操作。</p>
+          </div>
+        </div>
+        <div class="limit-item">
+          <span class="limit-item__num">4</span>
+          <div>
+            <h3>部分中低频组件边界态尚未穷举</h3>
+            <p>高频控件（输入、选择、表格、校验、上传导入、弹窗抽屉）已较完整；少数低频状态（复杂异步树、拖拽排班、细粒度日期/级联收纳等）按“业务用到再补”推进。</p>
+          </div>
+        </div>
+        <div class="limit-item is-wide">
+          <span class="limit-item__num">5</span>
+          <div>
+            <h3>尚未直接打通研发组件库发包</h3>
+            <p>虽然前端技术栈与研发一致（Vue 2 + Element UI 2.15），但当前工程仍是设计规范与原型验收环境，并非研发可直接 <code>npm install</code> 引用的正式组件包，进入研发实现时仍需结合规范与代码做工程适配。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Roadmap -->
+    <section id="roadmap" class="section">
+      <div class="section__head">
+        <div>
+          <div class="section__title-wrap">
+            <span class="section__num">05</span>
+            <h2>后续待完善事项</h2>
+          </div>
+          <p class="section__desc">按对实际提效影响从高到低推进，不追求一次性铺全。</p>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="roadmap-card">
+          <span class="prio is-p0">P0 · 持续</span>
+          <h3>沉淀业务域口径</h3>
+          <p>随真实需求试跑逐步补齐各业务域的状态定义、计算口径与权限规则到 <code>domain.md</code>，减少重复说明。</p>
+        </div>
+        <div class="roadmap-card">
+          <span class="prio is-p1">P1 · 试用期</span>
+          <h3>收敛适用边界</h3>
+          <p>通过几轮真实需求测试，摸清哪些后台需求适合直接跑原型、哪些强定制交互仍应由 UI 先定结构。</p>
+        </div>
+        <div class="roadmap-card">
+          <span class="prio is-p1">P1 · 评估中</span>
+          <h3>边界态与 UES 定位</h3>
+          <p>按试跑缺口补全组件状态，并评估是否将 UES 体验体检固定在新业务首版交付前执行一次。</p>
+        </div>
+        <div class="roadmap-card">
+          <span class="prio is-p1">P1 · 持续</span>
+          <h3>完善首页与多视图组件</h3>
+          <p>逐步补充首页看板、业务工作台、日历/矩阵/图表等多形态视图组件，丰富页面布局与视觉样式表达。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Onboarding -->
+    <section id="onboarding" class="section">
+      <div class="section__head">
+        <div>
+          <div class="section__title-wrap">
+            <span class="section__num">06</span>
+            <h2>上手方式与目录速查</h2>
+          </div>
+          <p class="section__desc">可先独立浏览组件与样例，再在 Agent 中打开解压后的整个根目录，选取 1 个中等复杂度需求走完闭环。</p>
+        </div>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-item">
+          <span class="step-item__badge">1</span>
+          <div>
+            <h3>浏览现有规范与样例</h3>
+            <p>进入工作台查看组件规范、页面示例及上述 4 个试跑页，了解当前视觉还原度与交互范围。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-item__badge">2</span>
+          <div>
+            <h3>选取中等复杂度需求</h3>
+            <p>优先选择业务规则明确、包含 2～4 个核心页面或抽屉的 PC 后台需求；暂不建议用于硬件联动或自由画布类场景。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-item__badge">3</span>
+          <div>
+            <h3>按参考项梳理需求要点</h3>
+            <p>写明使用角色、核心任务、状态 / 金额 / 权限规则及本期不做范围；不确定的页面形态可留空。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-item__badge">4</span>
+          <div>
+            <h3>分阶段反馈问题</h3>
+            <p>方案阶段重点核对字段、规则与待确认项；原型阶段按具体位置提出调整意见，并区分业务口径问题与交互视觉问题。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quickref-grid" aria-label="启动方式与目录速查">
+        <div class="quickref-card">
+          <h3>启动工作台与在 Agent 中使用</h3>
+          <p class="quickref-line">
+            <strong>免装环境看工作台：</strong>完整解压后，Mac 双击 <code>02-打开工作台(Mac双击).command</code>（首次遇拦截右键 → 打开）；Windows 双击 <code>02-打开工作台(Windows双击).bat</code>。
+          </p>
+          <p class="quickref-line">
+            <strong>在 Agent 中接入试跑：</strong>在 Agent 里通过<strong>「打开文件夹 / 打开工作区」</strong>选中解压后的<strong>整个根目录</strong>（不要直接拖入压缩包或单个文件，否则无法自动读取规范与组件库），打开后直接对话发送：
+          </p>
+          <div class="cmd-pill">
+            <span class="cmd-pill__text" id="ai-start-cmd">帮我启动组件工作台的本地预览</span>
+            <button type="button" class="btn-copy-inline" id="copy-start-cmd">复制</button>
+          </div>
+          <p class="quickref-line" style="font-size: 12px; color: var(--color-ink-3);">
+            预览启动后，直接发送需求要点或走查批注（可附截图），Agent 会先出方案供确认再生成页面。
+          </p>
+        </div>
+
+        <div class="quickref-card">
+          <h3>文件夹目录速查（日常只需点前 3 项）</h3>
+          <ul class="dir-list">
+            <li class="dir-item">
+              <span class="dir-badge is-human">人用</span>
+              <span><code>01-使用说明.html</code>、<code>02-打开工作台(Mac / Windows)</code> — 查看说明与启动工作台。</span>
+            </li>
+            <li class="dir-item">
+              <span class="dir-badge is-ai">AI 读</span>
+              <span><code>AGENTS.md</code>、<code>domain.md</code>、<code>README.md</code>、<code>.agents/</code> — Agent 自动读取的规则、口径与技能。</span>
+            </li>
+            <li class="dir-item">
+              <span class="dir-badge is-eng">工程</span>
+              <span><code>outputs/ipmp-ui/</code>、<code>outputs/page-templates/</code>、<code>work/</code>、<code>assets/</code> — 源码、静态包、规范与试跑方案（无需手动翻看）。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta-bar">
+        <div>
+          <strong>发起新试跑或走查</strong>
+          <span>前往工作台「业务试跑」区填写需求要点，或对照组件库与页面示例直接开展走查。</span>
+        </div>
+        <a class="btn btn--primary btn--lg" href="./#trials">前往填写需求参考</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>DesignAI 商管平台（CloudAI-IPMP） · 数据口径基于工作区当前版本（2026-12）</span>
+      <span>点击「导出 PDF」可直接保存为 A4 排版文档便于分享</span>
+    </footer>
+  </main>
+
+  <div id="offline-modal-backdrop" class="offline-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="offline-modal-title">
+    <div class="offline-modal">
+      <div class="offline-modal__head">
+        <h3 id="offline-modal-title">需要先启动本地工作台</h3>
+        <button type="button" class="offline-modal__close" id="offline-modal-close" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="offline-modal__body">
+        <p>本说明页可直接离线阅读；组件验收工作台与业务试跑页含本地图标与交互脚本，需通过本地预览服务打开。</p>
+        <div class="offline-modal__steps">
+          <div><strong>双击启动：</strong>Mac 点 <code>02-打开工作台(Mac双击).command</code>，Win 点 <code>02-打开工作台(Windows双击).bat</code>。</div>
+          <div><strong>在 Agent 中启动：</strong>通过「打开文件夹 / 打开工作区」载入解压后的整个根目录，发送「帮我启动组件工作台的本地预览」。</div>
+        </div>
+        <div class="offline-modal__url">目标地址：<span id="offline-modal-url">http://127.0.0.1:5173/</span></div>
+      </div>
+      <div class="offline-modal__foot">
+        <button type="button" class="btn btn--secondary" id="offline-modal-cancel">知道了</button>
+        <a id="offline-modal-go" class="btn btn--primary" href="http://127.0.0.1:5173/" target="_blank" rel="noopener noreferrer">我已启动，前往</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var copyBtn = document.getElementById("copy-start-cmd");
+      var cmdEl = document.getElementById("ai-start-cmd");
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+        }
+        return fallbackCopy(text);
+      }
+      function fallbackCopy(text) {
+        return new Promise(function (resolve, reject) {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            resolve();
+          } catch (e) { reject(e); }
+        });
+      }
+      if (copyBtn && cmdEl) {
+        copyBtn.addEventListener("click", function () {
+          var orig = copyBtn.textContent;
+          copyText(cmdEl.textContent || "").then(function () {
+            copyBtn.textContent = "已复制";
+            copyBtn.classList.add("is-copied");
+            setTimeout(function () {
+              copyBtn.textContent = orig;
+              copyBtn.classList.remove("is-copied");
+            }, 1500);
+          });
+        });
+      }
+
+      if (window.location.protocol !== "file:") return;
+      var backdrop = document.getElementById("offline-modal-backdrop");
+      var goLink = document.getElementById("offline-modal-go");
+      var urlText = document.getElementById("offline-modal-url");
+      function openModal(href) {
+        var url = "http://127.0.0.1:5173/" + href.replace(/^\.\//, "");
+        if (goLink) goLink.setAttribute("href", url);
+        if (urlText) urlText.textContent = url;
+        if (backdrop) backdrop.classList.add("is-open");
+      }
+      function closeModal() {
+        if (backdrop) backdrop.classList.remove("is-open");
+      }
+      document.addEventListener("click", function (event) {
+        var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href === "./" || href.indexOf("./?") === 0 || href.indexOf("./#") === 0) {
+          event.preventDefault();
+          openModal(href);
+        }
+      });
+      ["offline-modal-close", "offline-modal-cancel", "offline-modal-go"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("click", closeModal);
+      });
+      if (backdrop) {
+        backdrop.addEventListener("click", function (e) {
+          if (e.target === backdrop) closeModal();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
