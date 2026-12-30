@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DesignAI 商管平台 · 使用说明 v0.2</title>
+  <title>DesignAI 商管平台 · 使用说明 v0.3</title>
   <style>
     :root {
       --color-primary: #005cf8;
       --color-primary-hover: #2776fb;
       --color-primary-pressed: #1250cd;
       --color-primary-soft: #e5eefe;
-      --color-primary-ring: rgba(0, 92, 248, 0.12);
       --color-navy: #353b5e;
       --color-canvas: #f3f5f9;
       --color-surface: #ffffff;
@@ -28,7 +27,6 @@
       --color-warning-ink: #c25e00;
       --shadow-card: 0 2px 10px rgba(26, 34, 51, 0.04);
       --shadow-card-hover: 0 6px 20px rgba(26, 34, 51, 0.07);
-      --shadow-nav: 0 1px 0 var(--color-line);
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
@@ -47,8 +45,54 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(53, 59, 94, 0.06);
+      color: var(--color-navy);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
 
-    /* Top Sticky Utility Bar */
+    /* Inline Hover Term Tooltip Trigger */
+    .term-tip {
+      display: inline;
+      border-bottom: 1px dashed rgba(0, 92, 248, 0.55);
+      color: inherit;
+      cursor: help;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .term-tip:hover,
+    .term-tip:focus-visible {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+      outline: none;
+    }
+
+    /* Floating IPMP-style Tooltip Popover (mounted on body, never clipped) */
+    .floating-tooltip {
+      position: fixed;
+      z-index: 1200;
+      max-width: 300px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--color-primary);
+      background: #ffffff;
+      color: var(--color-ink-1);
+      font-size: 12.5px;
+      line-height: 19px;
+      box-shadow: 0 8px 24px rgba(26, 34, 51, 0.14);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 130ms ease, transform 130ms ease;
+    }
+    .floating-tooltip.is-open {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Top Sticky Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -73,23 +117,9 @@
       gap: 10px;
       flex: none;
     }
-    .brand__logo {
-      width: 30px;
-      height: auto;
-      display: block;
-    }
-    .brand__text {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      white-space: nowrap;
-    }
-    .brand__name {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-      letter-spacing: -0.01em;
-    }
+    .brand__logo { width: 30px; height: auto; display: block; }
+    .brand__text { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+    .brand__name { font-size: 15px; font-weight: 600; color: var(--color-ink-1); letter-spacing: -0.01em; }
     .brand__ver {
       font-size: 12px;
       font-weight: 500;
@@ -115,12 +145,8 @@
       transition: color 140ms ease;
     }
     .topnav a:hover { color: var(--color-primary); }
-    .topbar__actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex: none;
-    }
+    .topbar__actions { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -138,39 +164,20 @@
       cursor: pointer;
       transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
-    .btn--primary {
-      background: var(--color-primary);
-      border-color: var(--color-primary);
-      color: #ffffff;
-    }
-    .btn--primary:hover {
-      background: var(--color-primary-hover);
-      border-color: var(--color-primary-hover);
-    }
-    .btn--secondary {
-      background: #ffffff;
-      border-color: var(--color-line-strong);
-      color: var(--color-ink-1);
-    }
-    .btn--secondary:hover {
-      border-color: var(--color-primary);
-      color: var(--color-primary);
-      background: rgba(0, 92, 248, 0.04);
-    }
-    .btn--lg {
-      height: 38px;
-      padding: 0 18px;
-      font-size: 14px;
-    }
+    .btn--primary { background: var(--color-primary); border-color: var(--color-primary); color: #ffffff; }
+    .btn--primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+    .btn--secondary { background: #ffffff; border-color: var(--color-line-strong); color: var(--color-ink-1); }
+    .btn--secondary:hover { border-color: var(--color-primary); color: var(--color-primary); background: rgba(0, 92, 248, 0.04); }
+    .btn--lg { height: 38px; padding: 0 18px; font-size: 14px; }
 
     /* Main Container */
     .page {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 24px 64px;
+      padding: 24px 24px 56px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
     }
 
     /* Hero */
@@ -178,9 +185,9 @@
       position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 32px;
+      gap: 28px;
       align-items: center;
-      padding: 36px 40px;
+      padding: 32px 36px;
       border-radius: var(--radius-lg);
       background: linear-gradient(135deg, #ffffff 0%, #ffffff 58%, #f5f9ff 100%);
       border: 1px solid var(--color-line);
@@ -190,9 +197,7 @@
     .hero::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
       background: linear-gradient(90deg, #005cf8 0%, #1dc9f5 100%);
     }
@@ -207,34 +212,24 @@
       color: var(--color-primary);
       font-size: 12px;
       font-weight: 500;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .hero__dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--color-primary);
-    }
+    .hero__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-primary); }
     .hero h1 {
       margin: 0;
-      font-size: 28px;
-      line-height: 38px;
+      font-size: 27px;
+      line-height: 36px;
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--color-ink-1);
     }
     .hero__lead {
       margin: 12px 0 0;
-      font-size: 15px;
-      line-height: 25px;
+      font-size: 14.5px;
+      line-height: 24px;
       color: var(--color-ink-2);
     }
-    .hero__meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 20px;
-    }
+    .hero__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .meta-chip {
       display: inline-flex;
       align-items: center;
@@ -247,32 +242,19 @@
       font-size: 12px;
       color: var(--color-ink-2);
     }
-    .meta-chip svg {
-      width: 13px;
-      height: 13px;
-      color: var(--color-navy);
-      flex: none;
-    }
+    .meta-chip svg { width: 13px; height: 13px; color: var(--color-navy); flex: none; }
 
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .stat-card {
       display: flex;
       flex-direction: column;
-      padding: 16px 18px;
+      padding: 15px 18px;
       border-radius: var(--radius-md);
       background: #ffffff;
       border: 1px solid var(--color-line);
       box-shadow: 0 1px 4px rgba(26, 34, 51, 0.03);
     }
-    .stat-card__label {
-      font-size: 12px;
-      line-height: 18px;
-      color: var(--color-ink-2);
-    }
+    .stat-card__label { font-size: 12px; line-height: 18px; color: var(--color-ink-2); }
     .stat-card__value {
       margin-top: 4px;
       font-size: 26px;
@@ -283,16 +265,11 @@
       letter-spacing: -0.02em;
     }
     .stat-card__value.is-primary { color: var(--color-primary); }
-    .stat-card__sub {
-      margin-top: 12px;
-      font-size: 12px;
-      line-height: 17px;
-      color: var(--color-ink-3);
-    }
+    .stat-card__sub { margin-top: 10px; font-size: 12px; line-height: 17px; color: var(--color-ink-3); }
 
     /* Section Card Shell */
     .section {
-      padding: 28px 32px;
+      padding: 24px 28px;
       border-radius: var(--radius-lg);
       background: var(--color-surface);
       border: 1px solid var(--color-line);
@@ -304,13 +281,9 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .section__title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .section__title-wrap { display: flex; align-items: center; gap: 10px; }
     .section__num {
       display: inline-flex;
       align-items: center;
@@ -325,205 +298,338 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
-    .section__head h2 {
-      margin: 0;
-      font-size: 18px;
-      line-height: 26px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .section__desc {
-      margin: 6px 0 0;
-      font-size: 13px;
-      line-height: 20px;
-      color: var(--color-ink-3);
-    }
+    .section__head h2 { margin: 0; font-size: 17.5px; line-height: 25px; font-weight: 600; color: var(--color-ink-1); }
+    .section__desc { margin: 5px 0 0; font-size: 13px; line-height: 20px; color: var(--color-ink-3); }
 
-    /* 01 Positioning vs Boundary */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
+    /* 01 Positioning */
+    .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .compare-box {
-      padding: 20px 22px;
+      padding: 18px 20px;
       border-radius: var(--radius-md);
       border: 1px solid var(--color-line);
       background: var(--color-surface-muted);
     }
-    .compare-box.is-yes {
-      border-top: 3px solid var(--color-success);
-      background: linear-gradient(180deg, rgba(6, 190, 50, 0.03) 0%, #ffffff 36%);
-    }
-    .compare-box.is-no {
-      border-top: 3px solid var(--color-warning);
-      background: linear-gradient(180deg, rgba(255, 123, 0, 0.03) 0%, #ffffff 36%);
-    }
-    .compare-box__head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .compare-badge {
-      display: inline-flex;
-      align-items: center;
-      height: 22px;
-      padding: 0 8px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-    .compare-box.is-yes .compare-badge {
-      background: var(--color-success-soft);
-      color: var(--color-success-ink);
-    }
-    .compare-box.is-no .compare-badge {
-      background: var(--color-warning-soft);
-      color: var(--color-warning-ink);
-    }
-    .compare-box__head strong {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .bullet-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .compare-box.is-yes { border-top: 3px solid var(--color-success); background: linear-gradient(180deg, rgba(6, 190, 50, 0.03) 0%, #ffffff 38%); }
+    .compare-box.is-no { border-top: 3px solid var(--color-warning); background: linear-gradient(180deg, rgba(255, 123, 0, 0.03) 0%, #ffffff 38%); }
+    .compare-box__head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .compare-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+    .compare-box.is-yes .compare-badge { background: var(--color-success-soft); color: var(--color-success-ink); }
+    .compare-box.is-no .compare-badge { background: var(--color-warning-soft); color: var(--color-warning-ink); }
+    .compare-box__head strong { font-size: 14.5px; font-weight: 600; color: var(--color-ink-1); }
+    .bullet-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .bullet-list li {
       position: relative;
-      padding-left: 16px;
+      padding-left: 15px;
       font-size: 13px;
-      line-height: 21px;
+      line-height: 20px;
       color: var(--color-ink-2);
     }
-    .bullet-list li strong {
-      color: var(--color-ink-1);
-      font-weight: 600;
-    }
+    .bullet-list li strong { color: var(--color-ink-1); font-weight: 600; }
     .bullet-list li::before {
       content: "";
       position: absolute;
-      left: 0;
-      top: 8px;
-      width: 6px;
-      height: 6px;
+      left: 0; top: 8px;
+      width: 5px; height: 5px;
       border-radius: 50%;
       background: var(--color-line-strong);
     }
     .compare-box.is-yes .bullet-list li::before { background: var(--color-success); }
     .compare-box.is-no .bullet-list li::before { background: var(--color-warning); }
 
-    /* 02 Mechanism Flow */
-    .flow-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      position: relative;
+    /* 02 Tabs & Workflow / Stability */
+    .mech-tabs {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-line);
     }
-    .flow-step {
+    .mech-tab {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--color-ink-2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .mech-tab:hover { color: var(--color-primary); }
+    .mech-tab:focus-visible { outline: 2px solid rgba(0, 92, 248, 0.35); outline-offset: 1px; }
+    .mech-tab.is-active {
+      background: #ffffff;
+      color: var(--color-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(26, 34, 51, 0.08);
+    }
+    .mech-panel[hidden] { display: none; }
+    .mech-print-label { display: none; margin: 0 0 12px; font-size: 13.5px; font-weight: 600; color: var(--color-primary); }
+
+    .arch-box {
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: #f8faff;
+      border: 1px solid #dfe8f6;
+      overflow-x: auto;
+    }
+    .arch-box svg { display: block; width: 100%; min-width: 760px; height: auto; }
+
+    .flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .flow-card {
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: 18px 18px 20px;
+      padding: 16px 16px 18px;
       border-radius: var(--radius-md);
       border: 1px solid var(--color-line);
       background: #ffffff;
     }
-    .flow-step__idx {
+    .flow-card.is-check {
+      border-color: #c2d8ff;
+      background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 55%);
+    }
+    .flow-card.is-check-green {
+      border-color: #bce5c8;
+      background: linear-gradient(180deg, #f2fbf4 0%, #ffffff 55%);
+    }
+    .flow-card__top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .flow-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 24px; height: 24px;
       border-radius: 50%;
-      background: var(--color-primary-soft);
-      color: var(--color-primary);
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-line);
+      color: var(--color-navy);
       font-size: 12px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
-    .flow-step h3 {
-      margin: 2px 0 0;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .flow-step p {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 20px;
-      color: var(--color-ink-2);
-    }
-    .flow-step:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: -12px;
-      top: 26px;
-      width: 8px;
-      height: 8px;
-      border-top: 1.5px solid var(--color-line-strong);
-      border-right: 1.5px solid var(--color-line-strong);
-      transform: rotate(45deg);
-      z-index: 2;
-    }
-
-    .gate-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--color-line);
-    }
-    .gate-item {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--color-surface-muted);
-    }
-    .gate-tag {
-      flex: none;
+    .flow-card.is-check .flow-num { background: var(--color-primary-soft); border-color: transparent; color: var(--color-primary); }
+    .flow-card.is-check-green .flow-num { background: var(--color-success-soft); border-color: transparent; color: var(--color-success-ink); }
+    .flow-tag {
+      display: inline-flex;
+      align-items: center;
       height: 20px;
-      line-height: 20px;
       padding: 0 7px;
       border-radius: 4px;
       font-size: 11px;
       font-weight: 500;
       white-space: nowrap;
     }
-    .gate-tag.is-required {
-      background: var(--color-primary-soft);
-      color: var(--color-primary);
-    }
-    .gate-tag.is-optional {
-      background: #e9ebf2;
-      color: var(--color-navy);
-    }
-    .gate-item p {
-      margin: 0;
+    .flow-tag.is-blue { background: var(--color-primary-soft); color: var(--color-primary); }
+    .flow-tag.is-green { background: var(--color-success-soft); color: var(--color-success-ink); }
+    .flow-card h3 { margin: 2px 0 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-ink-1); }
+    .flow-card p { margin: 0; font-size: 12.5px; line-height: 20px; color: var(--color-ink-2); }
+
+    .mech-tip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-muted);
+      border: 1px dashed var(--color-line-strong);
       font-size: 12.5px;
       line-height: 19px;
       color: var(--color-ink-2);
     }
-    .gate-item strong { color: var(--color-ink-1); font-weight: 600; }
-
-    /* 03 Prototypes Grid */
-    .proto-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+    .mech-tip-bar strong { color: var(--color-ink-1); font-weight: 600; }
+    .mech-switch-link {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--color-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
     }
-    .proto-card {
+    .mech-switch-link:hover { text-decoration: underline; }
+
+    /* Stability 4 Layers */
+    .layer-intro { margin: 0 0 14px; font-size: 13px; line-height: 20px; color: var(--color-ink-2); }
+    .layer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .layer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-line);
+      background: #ffffff;
+    }
+    .layer-card__head { display: flex; align-items: center; gap: 8px; }
+    .layer-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 21px;
+      padding: 0 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .layer-badge.is-l1 { background: #eef1f7; color: var(--color-navy); }
+    .layer-badge.is-l2 { background: var(--color-primary-soft); color: var(--color-primary); }
+    .layer-badge.is-l3 { background: #edf7ff; color: #0968c3; }
+    .layer-badge.is-l4 { background: var(--color-success-soft); color: var(--color-success-ink); }
+    .layer-card h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-ink-1); }
+    .layer-card p { margin: 0; font-size: 12.5px; line-height: 20px; color: var(--color-ink-2); }
+
+    /* Collapsible Details Block */
+    .fold-block {
+      margin-top: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-line);
+      background: var(--color-surface-muted);
+      overflow: hidden;
+    }
+    .fold-block summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--color-ink-2);
+      cursor: pointer;
+      user-select: none;
+      transition: color 140ms ease, background-color 140ms ease;
+    }
+    .fold-block summary::-webkit-details-marker { display: none; }
+    .fold-block summary:hover { color: var(--color-primary); background: rgba(0, 92, 248, 0.03); }
+    .fold-caret {
+      font-size: 11px;
+      color: var(--color-ink-3);
+      transition: transform 160ms ease;
+    }
+    .fold-block[open] .fold-caret { transform: rotate(90deg); color: var(--color-primary); }
+    .fold-block__body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--color-line);
+      background: #ffffff;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--color-ink-2);
+    }
+    .fold-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+    .fold-row strong { color: var(--color-ink-1); font-weight: 600; display: block; margin-bottom: 4px; font-size: 12px; }
+    .fold-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* 03 Compact Test Sample Strip */
+    .sample-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .sample-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--color-line);
+      background: var(--color-surface-muted);
+      color: var(--color-ink-2);
+      font-size: 13px;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+    }
+    .sample-chip:hover {
+      border-color: rgba(0, 92, 248, 0.35);
+      background: #f5f9ff;
+      color: var(--color-primary);
+    }
+    .sample-chip__arrow {
+      font-size: 12px;
+      color: var(--color-ink-3);
+      transition: color 140ms ease;
+    }
+    .sample-chip:hover .sample-chip__arrow {
+      color: var(--color-primary);
+    }
+    .sample-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--color-ink-3);
+    }
+
+    /* 04 Limits & Roadmap Combined */
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .split-panel {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-line);
+      background: var(--color-surface-muted);
+    }
+    .split-panel__head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-ink-1);
+    }
+    .mini-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .mini-dot.is-warn { background: var(--color-warning); }
+    .mini-dot.is-blue { background: var(--color-primary); }
+    .clean-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--color-ink-2);
+    }
+    .clean-list strong { color: var(--color-ink-1); font-weight: 600; }
+    .item-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 20px;
+      padding: 0 6px;
+      margin-top: 1px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .item-pill.is-warn { background: var(--color-warning-soft); color: var(--color-warning-ink); }
+    .item-pill.is-p0 { background: var(--color-primary-soft); color: var(--color-primary); }
+    .item-pill.is-p1 { background: #e9ebf2; color: var(--color-navy); }
+
+    /* 05 Open & Assist */
+    .assist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .assist-card {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -531,306 +637,9 @@
       border-radius: var(--radius-md);
       border: 1px solid var(--color-line);
       background: #ffffff;
-      transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
     }
-    .proto-card:hover {
-      border-color: rgba(0, 92, 248, 0.35);
-      box-shadow: var(--shadow-card-hover);
-      transform: translateY(-1px);
-    }
-    .proto-card__top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .proto-card__title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .proto-card__title strong {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .proto-tag {
-      display: inline-flex;
-      align-items: center;
-      height: 20px;
-      padding: 0 7px;
-      border-radius: 4px;
-      background: var(--color-surface-muted);
-      border: 1px solid var(--color-line);
-      font-size: 11px;
-      color: var(--color-navy);
-      white-space: nowrap;
-    }
-    .proto-link {
-      flex: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--color-primary);
-      white-space: nowrap;
-    }
-    .proto-link:hover { text-decoration: underline; }
-    .proto-card p {
-      margin: 0;
-      font-size: 13px;
-      line-height: 20px;
-      color: var(--color-ink-2);
-    }
-
-    .edge-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--color-surface-muted);
-      border: 1px solid var(--color-line);
-    }
-    .edge-strip__label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--color-navy);
-      margin-right: 4px;
-    }
-    .edge-pill {
-      display: inline-flex;
-      align-items: center;
-      height: 24px;
-      padding: 0 9px;
-      border-radius: 4px;
-      background: #ffffff;
-      border: 1px solid var(--color-line);
-      font-size: 12px;
-      color: var(--color-ink-2);
-    }
-
-    /* 04 Limitations */
-    .limit-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .limit-item {
-      display: flex;
-      gap: 12px;
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-line);
-      background: var(--color-surface-muted);
-    }
-    .limit-item.is-wide { grid-column: 1 / -1; }
-    .limit-item__num {
-      flex: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: var(--color-warning-soft);
-      color: var(--color-warning-ink);
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-variant-numeric: tabular-nums;
-      margin-top: 1px;
-    }
-    .limit-item h3 {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 20px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .limit-item p {
-      margin: 4px 0 0;
-      font-size: 12.5px;
-      line-height: 20px;
-      color: var(--color-ink-2);
-    }
-
-    /* 05 Roadmap */
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .roadmap-card {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-line);
-      background: #ffffff;
-    }
-    .prio {
-      display: inline-flex;
-      align-items: center;
-      align-self: flex-start;
-      height: 20px;
-      padding: 0 7px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .prio.is-p0 { background: var(--color-primary-soft); color: var(--color-primary); }
-    .prio.is-p1 { background: #eef1f7; color: var(--color-navy); }
-    .prio.is-p2 { background: var(--color-surface-muted); color: var(--color-ink-3); border: 1px solid var(--color-line); }
-    .roadmap-card h3 {
-      margin: 2px 0 0;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .roadmap-card p {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 20px;
-      color: var(--color-ink-2);
-    }
-
-    /* 06 Onboarding */
-    .steps-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .step-item {
-      display: flex;
-      gap: 14px;
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-line);
-      background: #ffffff;
-    }
-    .step-item__badge {
-      flex: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--color-navy);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-variant-numeric: tabular-nums;
-    }
-    .step-item h3 {
-      margin: 0;
-      font-size: 14px;
-      line-height: 22px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .step-item p {
-      margin: 4px 0 0;
-      font-size: 12.5px;
-      line-height: 20px;
-      color: var(--color-ink-2);
-    }
-
-    .cta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 20px;
-      padding: 18px 22px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(90deg, #f0f6ff 0%, #f7faff 100%);
-      border: 1px solid #d4e4ff;
-    }
-    .cta-bar strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .cta-bar span {
-      display: block;
-      margin-top: 2px;
-      font-size: 12.5px;
-      color: var(--color-ink-2);
-    }
-
-    .footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 0 4px;
-      font-size: 12px;
-      color: var(--color-ink-3);
-    }
-    code {
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(53, 59, 94, 0.06);
-      color: var(--color-navy);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-    }
-
-    /* 02 Light Architecture Diagram */
-    .arch-box {
-      margin-bottom: 16px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: #f8faff;
-      border: 1px solid #dfe8f6;
-      overflow-x: auto;
-    }
-    .arch-box svg {
-      display: block;
-      width: 100%;
-      min-width: 780px;
-      height: auto;
-    }
-
-    /* 06 Quickref (Launch + AI First Prompt + Directory Summary) */
-    .quickref-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .quickref-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-line);
-      background: var(--color-surface-muted);
-    }
-    .quickref-card h3 {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 20px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .quickref-line {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 20px;
-      color: var(--color-ink-2);
-    }
+    .assist-card h3 { margin: 0; font-size: 14.5px; line-height: 21px; font-weight: 600; color: var(--color-ink-1); }
+    .assist-card p { margin: 0; font-size: 12.5px; line-height: 20px; color: var(--color-ink-2); }
     .cmd-pill {
       display: flex;
       align-items: center;
@@ -838,18 +647,12 @@
       gap: 10px;
       padding: 8px 10px;
       border-radius: var(--radius-sm);
-      background: #ffffff;
+      background: #f5f9ff;
       border: 1px solid #d4e4ff;
       font-size: 12.5px;
       color: var(--color-ink-1);
     }
-    .cmd-pill__text {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--color-navy);
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
+    .cmd-pill__text { font-size: 12.5px; color: var(--color-navy); min-width: 0; }
     .btn-copy-inline {
       flex: none;
       height: 24px;
@@ -864,37 +667,17 @@
       cursor: pointer;
       transition: all 140ms ease;
     }
-    .btn-copy-inline:hover {
-      border-color: var(--color-primary);
-      color: var(--color-primary);
-    }
-    .btn-copy-inline.is-copied {
-      border-color: rgba(6, 190, 50, 0.35);
-      background: var(--color-success-soft);
-      color: var(--color-success-ink);
-    }
-    .dir-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .dir-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 12.5px;
-      line-height: 20px;
-      color: var(--color-ink-2);
-    }
+    .btn-copy-inline:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .btn-copy-inline.is-copied { border-color: rgba(6, 190, 50, 0.35); background: var(--color-success-soft); color: var(--color-success-ink); }
+
+    .dir-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .dir-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 20px; color: var(--color-ink-2); }
     .dir-badge {
       flex: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 44px;
+      min-width: 46px;
       height: 20px;
       padding: 0 6px;
       border-radius: 4px;
@@ -902,20 +685,37 @@
       font-weight: 600;
       margin-top: 1px;
     }
-    .dir-badge.is-human {
-      background: var(--color-primary-soft);
-      color: var(--color-primary);
+    .dir-badge.is-human { background: var(--color-primary-soft); color: var(--color-primary); }
+    .dir-badge.is-ai { background: #eef1f7; color: var(--color-navy); }
+    .dir-badge.is-eng { background: var(--color-success-soft); color: var(--color-success-ink); }
+
+    .cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, #f0f6ff 0%, #f7faff 100%);
+      border: 1px solid #d4e4ff;
     }
-    .dir-badge.is-ai {
-      background: #eef1f7;
-      color: var(--color-navy);
-    }
-    .dir-badge.is-eng {
-      background: var(--color-success-soft);
-      color: var(--color-success-ink);
+    .cta-bar strong { display: block; font-size: 14px; font-weight: 600; color: var(--color-ink-1); }
+    .cta-bar span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--color-ink-2); }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--color-ink-3);
     }
 
-    /* Offline file:// link guard modal */
+    /* Offline file:// Modal */
     .offline-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -936,96 +736,47 @@
       box-shadow: 0 20px 48px rgba(15, 23, 42, 0.16);
       overflow: hidden;
     }
-    .offline-modal__head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--color-line);
-    }
-    .offline-modal__head h3 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--color-ink-1);
-    }
-    .offline-modal__close {
-      width: 28px;
-      height: 28px;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--color-ink-3);
-      font-size: 18px;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .offline-modal__close:hover {
-      background: var(--color-surface-muted);
-      color: var(--color-ink-1);
-    }
-    .offline-modal__body {
-      padding: 16px 20px;
-      font-size: 13px;
-      line-height: 21px;
-      color: var(--color-ink-2);
-    }
+    .offline-modal__head { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-bottom: 1px solid var(--color-line); }
+    .offline-modal__head h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--color-ink-1); }
+    .offline-modal__close { width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--color-ink-3); font-size: 18px; cursor: pointer; }
+    .offline-modal__close:hover { background: var(--color-surface-muted); color: var(--color-ink-1); }
+    .offline-modal__body { padding: 16px 20px; font-size: 13px; line-height: 21px; color: var(--color-ink-2); }
     .offline-modal__body p { margin: 0 0 10px; }
-    .offline-modal__steps {
-      margin: 0 0 10px;
-      padding: 12px 14px;
-      background: #f0f6ff;
-      border: 1px solid #d6e6ff;
-      border-radius: var(--radius-sm);
-      color: #1f3b66;
-    }
+    .offline-modal__steps { margin: 0 0 10px; padding: 12px 14px; background: #f0f6ff; border: 1px solid #d6e6ff; border-radius: var(--radius-sm); color: #1f3b66; }
     .offline-modal__steps div + div { margin-top: 6px; }
-    .offline-modal__steps code {
-      background: #ffffff;
-      border: 1px solid #d6e6ff;
-      color: #0b4fd6;
-    }
-    .offline-modal__url {
-      font-size: 12px;
-      color: var(--color-ink-3);
-      word-break: break-all;
-    }
-    .offline-modal__foot {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      padding: 12px 20px;
-      border-top: 1px solid var(--color-line);
-      background: var(--color-surface-muted);
-    }
+    .offline-modal__steps code { background: #ffffff; border: 1px solid #d6e6ff; color: #0b4fd6; }
+    .offline-modal__url { font-size: 12px; color: var(--color-ink-3); word-break: break-all; }
+    .offline-modal__foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--color-line); background: var(--color-surface-muted); }
 
     /* Responsive */
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; padding: 28px 24px; }
-      .flow-grid, .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .flow-step::after { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 26px 22px; }
+      .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section__head { flex-direction: column; align-items: flex-start; }
       .topnav { display: none; }
     }
     @media (max-width: 680px) {
       .page { padding: 16px 14px 48px; gap: 16px; }
       .section { padding: 20px 18px; }
-      .compare-grid, .proto-grid, .limit-grid, .steps-list, .quickref-grid, .gate-strip, .flow-grid, .roadmap-grid { grid-template-columns: 1fr; }
-      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .compare-grid, .flow-grid, .layer-grid, .split-grid, .assist-grid, .fold-grid { grid-template-columns: 1fr; }
+      .mech-tabs { width: 100%; }
+      .mech-tab { flex: 1; justify-content: center; padding: 0 8px; font-size: 12.5px; }
       .hero h1 { font-size: 22px; line-height: 30px; }
       .topbar__inner { padding: 0 14px; }
       .brand__ver { display: none; }
     }
 
-    /* Print / PDF Export */
+    /* Print / PDF */
     @media print {
       @page { size: A4; margin: 14mm; }
       body { background: #ffffff; }
-      .topbar, .cta-bar .btn, .btn-copy-inline, .offline-modal-backdrop { display: none !important; }
+      .topbar, .cta-bar .btn, .btn-copy-inline, .offline-modal-backdrop, .mech-tabs, .mech-switch-link, .floating-tooltip { display: none !important; }
+      .mech-panel, .mech-panel[hidden] { display: block !important; margin-bottom: 16px; }
+      .mech-print-label { display: block !important; }
       .page { max-width: none; padding: 0; gap: 14px; }
-      .hero, .section { box-shadow: none; border-color: #dde1ea; break-inside: avoid; padding: 18px 20px; }
-      .proto-card, .limit-item, .flow-step, .roadmap-card, .step-item { break-inside: avoid; }
-      .proto-link::after { content: " (" attr(data-url) ")"; font-size: 10px; color: #7e8c9c; font-weight: 400; }
+      .hero, .section { box-shadow: none; border-color: #dde1ea; break-inside: avoid; padding: 16px 18px; }
+      .flow-card, .layer-card { break-inside: avoid; }
+      .sample-chip::after { content: " (" attr(data-url) ")"; font-size: 10px; color: #7e8c9c; font-weight: 400; }
     }
   </style>
 </head>
@@ -1039,17 +790,16 @@
         </svg>
         <span class="brand__text">
           <span class="brand__name">DesignAI 商管平台</span>
-          <span class="brand__ver">使用说明 v0.2</span>
+          <span class="brand__ver">使用说明 v0.3</span>
         </span>
       </a>
 
       <nav class="topnav" aria-label="章节导航">
         <a href="#positioning">定位与边界</a>
-        <a href="#mechanism">工作机制</a>
-        <a href="#capabilities">已验证能力</a>
-        <a href="#limitations">不足与局限</a>
-        <a href="#roadmap">待完善</a>
-        <a href="#onboarding">上手与目录</a>
+        <a href="#mechanism">流程与保障</a>
+        <a href="#capabilities">测试样例</a>
+        <a href="#limits">局限与计划</a>
+        <a href="#onboarding">打开与辅助</a>
       </nav>
 
       <div class="topbar__actions">
@@ -1069,7 +819,7 @@
         </div>
         <h1>商管平台 AI 原型与<br>设计规范工作台</h1>
         <p class="hero__lead">
-          基于 IPMP 商管平台设计规范搭建的本地可交互工作台，供产品与设计协作使用。结合明确的业务需求或设计批注，先输出设计方案供确认，再复用统一组件与视觉标准生成可交互的 Web 后台原型，用于方案评审、边界核对与规范沉淀。
+          把我们商管平台的界面规范、常用组件和图标整理成了一套可直接使用的协作包。提供需求后，会先对齐方案与字段，再复用现成组件搭出可点击的后台原型，让评审更直观、风格更统一。
         </p>
         <div class="hero__meta">
           <span class="meta-chip">
@@ -1078,35 +828,37 @@
           </span>
           <span class="meta-chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
-            Vue 2 + Element UI 2.15 + ECharts
+            复用现有组件与
+            <span class="term-tip" tabindex="0" data-tip="内置的图表绘制工具，支持柱状图、折线图、环形图等常见经营看板样式，配色已对齐平台规范。">ECharts</span>
           </span>
           <span class="meta-chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/></svg>
-            静态包约 5.7 MB · 浏览器本地演练数据
+            约 5.7 MB ·
+            <span class="term-tip" tabindex="0" data-tip="所有增删改查数据只保存在你自己的浏览器里，不连接线上正式业务系统，可以放心试错。">本地演练数据</span>
           </span>
         </div>
       </div>
 
       <div class="stat-grid" aria-label="当前设计资产盘点">
         <div class="stat-card">
-          <span class="stat-card__label">设计变量 Token</span>
+          <span class="stat-card__label">已整理视觉变量</span>
           <span class="stat-card__value is-primary">108</span>
-          <span class="stat-card__sub">色彩 / 字号 / 间距 / 壳层</span>
+          <span class="stat-card__sub">色彩 / 字号 / 间距 / 圆角</span>
         </div>
         <div class="stat-card">
-          <span class="stat-card__label">IPMP 共享组件</span>
-          <span class="stat-card__value">42</span>
-          <span class="stat-card__sub">表单 / 表格 / 抽屉 / 壳层</span>
+          <span class="stat-card__label">可直接复用组件</span>
+          <span class="stat-card__value">43</span>
+          <span class="stat-card__sub">表单 / 表格 / 抽屉 / 导航</span>
         </div>
         <div class="stat-card">
-          <span class="stat-card__label">规范 SVG 图标</span>
+          <span class="stat-card__label">统一校准图标</span>
           <span class="stat-card__value">170</span>
-          <span class="stat-card__sub">82 通用 + 88 左侧导航专属</span>
+          <span class="stat-card__sub">82 通用 + 88 左侧导航</span>
         </div>
         <div class="stat-card">
-          <span class="stat-card__label">已跑通业务试跑</span>
-          <span class="stat-card__value">4</span>
-          <span class="stat-card__sub">另含 3 套示例</span>
+          <span class="stat-card__label">通用页面示例</span>
+          <span class="stat-card__value">3</span>
+          <span class="stat-card__sub">另含 5 个流程测试样例</span>
         </div>
       </div>
     </section>
@@ -1119,172 +871,258 @@
             <span class="section__num">01</span>
             <h2>定位与边界</h2>
           </div>
-          <p class="section__desc">先对齐它适合解决什么问题、明确不能替代什么，避免产生不切实际的预期。</p>
+          <p class="section__desc">先说明它适合帮我们做什么、哪些不在当前范围内。</p>
         </div>
       </div>
 
       <div class="compare-grid">
         <div class="compare-box is-yes">
           <div class="compare-box__head">
-            <span class="compare-badge">核心定位</span>
+            <span class="compare-badge">适合用来做</span>
             <strong>它是什么</strong>
           </div>
           <ul class="bullet-list">
-            <li><strong>可交互的高保真原型工作台：</strong>与项目 Figma 保持同一套视觉语言（配色、4px 栅格间距、字号层级、统一壳层与图标），不是粗糙的线框图。</li>
-            <li><strong>需求口径验证工具：</strong>把文字 PRD 快速落成可点击的界面与状态流转，方便在研发介入前暴露漏项、冲突与边缘态。</li>
-            <li><strong>设计规范沉淀底座：</strong>每次试跑发现的通用问题回写到共享组件与规范文档，后续新页面直接继承。</li>
+            <li><strong>可点击的高保真原型：</strong>配色、间距、图标和按钮都跟设计稿一致，可以直接点选体验。</li>
+            <li><strong>提前暴露需求问题：</strong>把方案变成真实界面后，更容易发现漏字段、规则冲突或边界情况。</li>
+            <li><strong>越用越稳的规范库：</strong>每次评审改好的通用样式都会沉淀下来，后面的新页面直接受益。</li>
           </ul>
         </div>
 
         <div class="compare-box is-no">
           <div class="compare-box__head">
-            <span class="compare-badge">明确边界</span>
+            <span class="compare-badge">目前不覆盖</span>
             <strong>它不是什么</strong>
           </div>
           <ul class="bullet-list">
-            <li><strong>不是直接上线的生产系统：</strong>不接真实后端接口、数据库、审批引擎与统一权限；数据仅暂存在浏览器本地（<code>localStorage</code>）。</li>
-            <li><strong>不是拖拽式低代码画布：</strong>产出方式为「需求描述 → 设计方案确认 → 复用规范组件生成代码」，而非手工拖控件拼图。</li>
-            <li><strong>不含移动端与暗色主题：</strong>当前仅聚焦 PC Web 后台（亮色主题），不覆盖小程序、App 端及暗色模式。</li>
+            <li><strong>不是正式线上系统：</strong>不连真实后台接口和账号权限，仅用于方案评审和演示。</li>
+            <li><strong>不是拖拽画图工具：</strong>通过发需求、确认方案后生成页面，不支持鼠标拖控件拼版。</li>
+            <li><strong>暂不含移动端与暗色版：</strong>当前聚焦 PC Web 后台亮色界面。</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 02 Mechanism -->
+    <!-- 02 Mechanism & Stability -->
     <section id="mechanism" class="section">
       <div class="section__head">
         <div>
           <div class="section__title-wrap">
             <span class="section__num">02</span>
-            <h2>大致工作机制</h2>
+            <h2>协作流程与稳定性保障</h2>
           </div>
-          <p class="section__desc">通过「规范资产底座 + 先方案后页面 + 走查沉淀」三层约束，避免 AI 每次“自由发挥”或样式失控。</p>
+          <p class="section__desc">重点解决“输出会不会跑偏、字段会不会漏、改起来麻不麻烦”三个问题。</p>
+        </div>
+
+        <div class="mech-tabs" role="tablist" aria-label="流程与稳定性切换">
+          <button type="button" class="mech-tab is-active" id="mech-tab-flow" role="tab" aria-selected="true" aria-controls="mech-panel-flow" data-mech-target="flow">协作流程</button>
+          <button type="button" class="mech-tab" id="mech-tab-rules" role="tab" aria-selected="false" aria-controls="mech-panel-rules" data-mech-target="rules" tabindex="-1">稳定性保障</button>
         </div>
       </div>
 
-      <div class="arch-box">
-        <svg viewBox="0 0 1040 348" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="架构与规范体系示意图">
-          <defs>
-            <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#005cf8"/>
-            </marker>
-            <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8b97aa"/>
-            </marker>
-            <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#048a24"/>
-            </marker>
-          </defs>
+      <!-- Tab 1: Workflow -->
+      <div id="mech-panel-flow" class="mech-panel" role="tabpanel" aria-labelledby="mech-tab-flow">
+        <p class="mech-print-label">一、协作流程</p>
 
-          <!-- Row 1: Actors -->
-          <rect x="180" y="14" width="290" height="52" rx="8" fill="#f0f6ff" stroke="#c8ddff" stroke-width="1.2"/>
-          <text x="325" y="36" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#005cf8">产品 / 业务</text>
-          <text x="325" y="55" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#4f5b70">需求要点 · 业务口径 · 验收边界</text>
+        <div class="arch-box">
+          <svg viewBox="0 0 1040 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="原型协作与规范复用示意图">
+            <defs>
+              <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#005cf8"/>
+              </marker>
+              <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8b97aa"/>
+              </marker>
+              <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#048a24"/>
+              </marker>
+            </defs>
 
-          <rect x="550" y="14" width="290" height="52" rx="8" fill="#ffffff" stroke="#d8dfec" stroke-width="1.2"/>
-          <text x="695" y="36" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#353b5e">UI 设计师</text>
-          <text x="695" y="55" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#4f5b70">视觉走查 · 规范校准 · 组件验收</text>
+            <!-- Row 1: People -->
+            <rect x="190" y="14" width="280" height="50" rx="8" fill="#f0f6ff" stroke="#c8ddff" stroke-width="1.2"/>
+            <text x="330" y="35" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#005cf8">产品 / 业务</text>
+            <text x="330" y="53" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#4f5b70">需求资料 · 口径确认 · 结果验收</text>
 
-          <path d="M 325 66 C 325 84, 420 76, 420 94" stroke="#005cf8" stroke-width="1.3" marker-end="url(#arr-b)"/>
-          <path d="M 695 66 C 695 84, 600 76, 600 94" stroke="#8b97aa" stroke-width="1.3" marker-end="url(#arr-s)"/>
+            <rect x="550" y="14" width="280" height="50" rx="8" fill="#ffffff" stroke="#d8dfec" stroke-width="1.2"/>
+            <text x="690" y="35" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#353b5e">UI 设计师</text>
+            <text x="690" y="53" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#4f5b70">视觉走查 · 组件维护 · 规范更新</text>
 
-          <!-- Row 2: Light Rule & Skill Hub -->
-          <rect x="180" y="96" width="660" height="54" rx="10" fill="#eef4ff" stroke="#bfd6ff" stroke-width="1.3"/>
-          <rect x="180" y="96" width="4" height="54" rx="2" fill="#005cf8"/>
-          <text x="510" y="119" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#005cf8">AI 协作规则与技能中枢（自动读取）</text>
-          <text x="510" y="138" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#353b5e">AGENTS.md（边界与回写） · domain.md（业务口径） · CloudAI-UI 技能（选型 / 六节方案 / 走查）</text>
+            <path d="M 330 64 C 330 80, 420 74, 420 90" stroke="#005cf8" stroke-width="1.3" marker-end="url(#arr-b)"/>
+            <path d="M 690 64 C 690 80, 600 74, 600 90" stroke="#8b97aa" stroke-width="1.3" marker-end="url(#arr-s)"/>
 
-          <!-- Dashed Label Divider -->
-          <line x1="26" y1="171" x2="994" y2="171" stroke="#dce2ee" stroke-width="1" stroke-dasharray="4 4"/>
-          <rect x="406" y="161" width="208" height="20" rx="10" fill="#ffffff" stroke="#dce2ee"/>
-          <text x="510" y="175" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#6b778c">按需调用 · 约束视觉与交互一致性</text>
+            <!-- Row 2: Rule Hub -->
+            <rect x="190" y="92" width="640" height="50" rx="10" fill="#eef4ff" stroke="#bfd6ff" stroke-width="1.3"/>
+            <rect x="190" y="92" width="4" height="50" rx="2" fill="#005cf8"/>
+            <text x="510" y="114" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="600" fill="#005cf8">内置规则与设计规范（自动读取）</text>
+            <text x="510" y="132" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#353b5e">协作边界 · 业务术语 · 页面选型 · 字段核对流程</text>
 
-          <!-- Fan-out to 5 Asset Cards -->
-          <path d="M 320 150 C 320 164, 118 162, 118 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
-          <path d="M 415 150 C 415 164, 314 162, 314 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
-          <path d="M 510 150 L 510 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
-          <path d="M 605 150 C 605 164, 706 162, 706 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
-          <path d="M 700 150 C 700 164, 902 162, 902 186" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+            <line x1="26" y1="162" x2="994" y2="162" stroke="#dce2ee" stroke-width="1" stroke-dasharray="4 4"/>
+            <rect x="422" y="152" width="176" height="20" rx="10" fill="#ffffff" stroke="#dce2ee"/>
+            <text x="510" y="166" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#6b778c">自动复用 · 保持风格统一</text>
 
-          <!-- Row 3: 5 Spec & Engineering Asset Cards -->
-          <rect x="26" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
-          <text x="118" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">108 设计变量</text>
-          <text x="118" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">色彩 · 字号 · 4px 间距</text>
+            <!-- Fan out -->
+            <path d="M 320 142 C 320 156, 118 154, 118 176" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+            <path d="M 415 142 C 415 156, 314 154, 314 176" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+            <path d="M 510 142 L 510 176" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+            <path d="M 605 142 C 605 156, 706 154, 706 176" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
+            <path d="M 700 142 C 700 156, 902 154, 902 176" stroke="#8b97aa" stroke-width="1.15" marker-end="url(#arr-s)"/>
 
-          <rect x="222" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
-          <text x="314" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">42 共享组件</text>
-          <text x="314" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">表单 · 表格 · 抽屉 · 图表</text>
+            <!-- Row 3: Assets -->
+            <rect x="26" y="178" width="184" height="54" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+            <text x="118" y="202" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">108 项视觉变量</text>
+            <text x="118" y="220" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">配色 · 字号 · 间距 · 圆角</text>
 
-          <rect x="418" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
-          <text x="510" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">170 规范图标</text>
-          <text x="510" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">82 通用校准 · 88 导航</text>
+            <rect x="222" y="178" width="184" height="54" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+            <text x="314" y="202" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">43 个共享组件</text>
+            <text x="314" y="220" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">表单 · 表格 · 抽屉 · 导航</text>
 
-          <rect x="614" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
-          <text x="706" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">4 套页面规范</text>
-          <text x="706" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">列表/详情/表单/树表 + 3 示例</text>
+            <rect x="418" y="178" width="184" height="54" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+            <text x="510" y="202" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">170 个规范图标</text>
+            <text x="510" y="220" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">82 通用 · 88 左侧导航</text>
 
-          <rect x="810" y="188" width="184" height="56" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
-          <text x="902" y="212" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">自动化回归校验</text>
-          <text x="902" y="231" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">文档 · 回归 · UES 按需</text>
+            <rect x="614" y="178" width="184" height="54" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+            <text x="706" y="202" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">5 套页面规范</text>
+            <text x="706" y="220" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">列表 · 详情 · 表单 · 弹窗</text>
 
-          <!-- Down to Delivery Loop -->
-          <path d="M 510 244 L 510 274" stroke="#005cf8" stroke-width="1.3" marker-end="url(#arr-b)"/>
+            <rect x="810" y="178" width="184" height="54" rx="8" fill="#ffffff" stroke="#dce2ee" stroke-width="1.2"/>
+            <text x="902" y="202" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">自动检查与验收</text>
+            <text x="902" y="220" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#7e8c9c">链接检查 · 基础回归</text>
 
-          <!-- Row 4: Delivery & Feedback Loop -->
-          <rect x="120" y="278" width="224" height="52" rx="8" fill="#f7f8fb" stroke="#d8dfec" stroke-width="1.2"/>
-          <text x="232" y="300" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">① 六节设计方案</text>
-          <text x="232" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#6b778c">design-spec.md</text>
+            <path d="M 510 232 L 510 260" stroke="#005cf8" stroke-width="1.3" marker-end="url(#arr-b)"/>
 
-          <path d="M 344 304 L 394 304" stroke="#005cf8" stroke-width="1.4" marker-end="url(#arr-b)"/>
+            <!-- Row 4: Loop -->
+            <rect x="120" y="264" width="224" height="50" rx="8" fill="#f7f8fb" stroke="#d8dfec" stroke-width="1.2"/>
+            <text x="232" y="286" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1a2233">① 先对齐方案与字段</text>
+            <text x="232" y="304" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#6b778c">有疑问先确认再动手</text>
 
-          <rect x="398" y="278" width="224" height="52" rx="8" fill="#f0f6ff" stroke="#b9d4ff" stroke-width="1.2"/>
-          <text x="510" y="300" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#005cf8">② 独立业务试跑区</text>
-          <text x="510" y="319" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#3b6bd6">可交互原型（不污染示例）</text>
+            <path d="M 344 289 L 394 289" stroke="#005cf8" stroke-width="1.4" marker-end="url(#arr-b)"/>
 
-          <path d="M 622 304 L 672 304" stroke="#005cf8" stroke-width="1.4" marker-end="url(#arr-b)"/>
+            <rect x="398" y="264" width="224" height="50" rx="8" fill="#f0f6ff" stroke="#b9d4ff" stroke-width="1.2"/>
+            <text x="510" y="286" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#005cf8">② 搭建独立试跑页</text>
+            <text x="510" y="304" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#3b6bd6">不影响现有通用示例</text>
 
-          <rect x="676" y="278" width="224" height="52" rx="8" fill="#eef8f2" stroke="#bde5ce" stroke-width="1.2"/>
-          <text x="788" y="300" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#048a24">③ 走查修正 &amp; 回写规范</text>
-          <text x="788" y="319" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2f7d5b">沉淀至共享组件与规范文档</text>
+            <path d="M 622 289 L 672 289" stroke="#005cf8" stroke-width="1.4" marker-end="url(#arr-b)"/>
 
-          <!-- Dashed Return Loop -->
-          <path d="M 900 304 L 1008 304 C 1014 304, 1017 301, 1017 295 L 1017 225 C 1017 219, 1014 216, 1008 216 L 997 216" stroke="#048a24" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arr-g)"/>
-          <rect x="998" y="250" width="38" height="18" rx="4" fill="#eef8f2" stroke="#bde5ce"/>
-          <text x="1017" y="263" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#048a24">沉淀</text>
-        </svg>
+            <rect x="676" y="264" width="224" height="50" rx="8" fill="#eef8f2" stroke="#bde5ce" stroke-width="1.2"/>
+            <text x="788" y="286" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#048a24">③ 附核对单 &amp; 沉淀</text>
+            <text x="788" y="304" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#2f7d5b">通用优化回写组件库</text>
+
+            <path d="M 900 289 L 1008 289 C 1014 289, 1017 286, 1017 280 L 1017 214 C 1017 208, 1014 205, 1008 205 L 997 205" stroke="#048a24" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arr-g)"/>
+            <rect x="998" y="236" width="38" height="18" rx="4" fill="#eef8f2" stroke="#bde5ce"/>
+            <text x="1017" y="249" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#048a24">回写</text>
+          </svg>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-card__top">
+              <span class="flow-num">1</span>
+            </div>
+            <h3>提供需求资料</h3>
+            <p>文字 PRD、需求要点或带草图/原型的文档都可以；有现成原型更好，会直接拿来做功能和字段参考。</p>
+          </div>
+
+          <div class="flow-card is-check">
+            <div class="flow-card__top">
+              <span class="flow-num">2</span>
+              <span class="flow-tag is-blue">确认点 ①</span>
+            </div>
+            <h3>先对齐方案与字段</h3>
+            <p>动手做页面前，先把页面结构、字段清单和有疑问的地方列出来一起确认，避免理解偏差或漏项。</p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card__top">
+              <span class="flow-num">3</span>
+            </div>
+            <h3>复用组件搭页面</h3>
+            <p>确认后复用商管平台现成组件、图标和样式生成可点击页面，放在<span class="term-tip" tabindex="0" data-tip="每个新业务需求都会放到单独的新页面分组里演示，不会改动或覆盖平台已有的通用列表/详情/表单示例。">独立试跑区</span>里，不影响已有模板。</p>
+          </div>
+
+          <div class="flow-card is-check-green">
+            <div class="flow-card__top">
+              <span class="flow-num">4</span>
+              <span class="flow-tag is-green">确认点 ②</span>
+            </div>
+            <h3>附核对单交付与微调</h3>
+            <p>交页面时会附上字段对照说明方便核查；看完随时提修改意见，通用的体验优化会同步沉淀进组件库。</p>
+          </div>
+        </div>
+
+        <div class="mech-tip-bar">
+          <span><strong>配套辅助：</strong>工作台内准备了「需求填写参考」，可按需整理要点；复杂页也支持直接截屏发批注，我们会逐项落实并同步复验。</span>
+          <button type="button" class="mech-switch-link" data-mech-jump="rules">看看我们如何保证稳定性 →</button>
+        </div>
       </div>
 
-      <div class="flow-grid">
-        <div class="flow-step">
-          <span class="flow-step__idx">1</span>
-          <h3>填写 6 项需求要点</h3>
-          <p>写明模块、使用人、规则与本期不做；形态、限制与数据选填留空。</p>
-        </div>
-        <div class="flow-step">
-          <span class="flow-step__idx">2</span>
-          <h3>先出六节设计方案</h3>
-          <p>先生成 <code>design-spec.md</code>（结构、字段、组件、状态与验收项）；未明确的口径统一标为「待确认」，不擅自拍板。</p>
-        </div>
-        <div class="flow-step">
-          <span class="flow-step__idx">3</span>
-          <h3>独立目录搭建试跑</h3>
-          <p>方案确认后复用 42 个共享组件、108 个变量和 ECharts 图表生成页面，隔离在「业务试跑」区，不污染通用模板。</p>
-        </div>
-        <div class="flow-step">
-          <span class="flow-step__idx">4</span>
-          <h3>走查修正与规则回写</h3>
-          <p>业务口径修改留在试跑页；通用视觉、间距或交互缺陷同步修复共享组件并回写规范，后续需求自动受益。</p>
-        </div>
-      </div>
+      <!-- Tab 2: Stability Guarantees -->
+      <div id="mech-panel-rules" class="mech-panel" role="tabpanel" aria-labelledby="mech-tab-rules" hidden>
+        <p class="mech-print-label">二、稳定性保障</p>
+        <p class="layer-intro">为了避免 AI 每次“自由发挥”、风格走样或漏掉业务字段，我们在项目里内置了 4 层约束：</p>
 
-      <div class="gate-strip">
-        <div class="gate-item">
-          <span class="gate-tag is-required">常规必跑</span>
-          <p><strong>工程与视觉核验：</strong>每次改动运行文档/链接校验、生产构建、基础模板自动化回归，并在浏览器中对照实际像素与截图走查。</p>
+        <div class="layer-grid">
+          <article class="layer-card">
+            <div class="layer-card__head">
+              <span class="layer-badge is-l1">第 1 层</span>
+              <h3>边界清晰，不乱加乱改</h3>
+            </div>
+            <p>严格按已确认的业务范围和设计边界执行，不擅自增删字段、状态或改动页面结构；新业务在独立试跑区验证，不影响现有通用模板。</p>
+          </article>
+
+          <article class="layer-card">
+            <div class="layer-card__head">
+              <span class="layer-badge is-l2">第 2 层</span>
+              <h3>两道核对，减少遗漏</h3>
+            </div>
+            <p>动手前先列字段清单与待确认项；交付前再对照需求逐页自查并附核对单。重要页面也可按需做一次<span class="term-tip" tabindex="0" data-tip="一套体验体检工具，会从基础规范、易用性、一致性、任务顺畅度、性能、模拟用户视角 6 个维度帮忙找体验问题，目前作为可选参考，不强制每次都跑。">UES 体验评估</span>。</p>
+          </article>
+
+          <article class="layer-card">
+            <div class="layer-card__head">
+              <span class="layer-badge is-l3">第 3 层</span>
+              <h3>现成页面规范托底</h3>
+            </div>
+            <p>已提前统一列表、详情、表单、筛选栏、抽屉及导航壳层的布局与交互规范，按业务场景合理选型，兼顾一致性与灵活性。</p>
+          </article>
+
+          <article class="layer-card">
+            <div class="layer-card__head">
+              <span class="layer-badge is-l4">第 4 层</span>
+              <h3>组件底座与自动检查</h3>
+            </div>
+            <p>颜色、间距、圆角全部引用统一<span class="term-tip" tabindex="0" data-tip="把品牌蓝、字号、4px 栅格间距、圆角和描边色集中管理成一套标准参数；所有组件统一调用这套参数，不会出现这个页面蓝一点、那个页面灰一点。">视觉变量</span>，复用 43 个现成组件和 170 个校准图标；每次更新都会跑一遍<span class="term-tip" tabindex="0" data-tip="通过自动脚本复查文档链接有没有失效、通用列表/表单/巡检页面还能不能正常打开操作，避免改一个地方把别处改坏。">自动化回归</span>检查。</p>
+          </article>
         </div>
-        <div class="gate-item">
-          <span class="gate-tag is-optional">按需触发</span>
-          <p><strong>UES 六维体验评估：</strong>已接入基础、易用性、一致性、任务、性能、虚拟用户体检能力，当前仅作体验参考，暂不作为每次改动的强制卡点。</p>
+
+        <details class="fold-block">
+          <summary>
+            <span>展开查看对应的内部规范文件（供设计 / 研发查阅，平时无需关心）</span>
+            <span class="fold-caret" aria-hidden="true">▸</span>
+          </summary>
+          <div class="fold-block__body">
+            <div class="fold-grid">
+              <div class="fold-row">
+                <strong>第 1 层 · 边界与业务规则</strong>
+                <div class="fold-tags"><code>AGENTS.md</code><code>domain.md</code></div>
+              </div>
+              <div class="fold-row">
+                <strong>第 2 层 · 协作与核对流程</strong>
+                <div class="fold-tags"><code>SKILL.md</code><code>design-spec-generator.md</code><code>design-spec-template.md</code><code>design-review.md</code></div>
+              </div>
+              <div class="fold-row">
+                <strong>第 3 层 · 视觉与页面模板</strong>
+                <div class="fold-tags"><code>design-system/*</code><code>page-templates/shell · filter-bar · list · form · detail</code></div>
+              </div>
+              <div class="fold-row">
+                <strong>第 4 层 · 变量、组件与自动检查</strong>
+                <div class="fold-tags"><code>ipmp-token-map-v0.2.md</code><code>tokens.css</code><code>ipmp-component-map-v0.2.md</code><code>review-docs.mjs</code></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="mech-tip-bar">
+          <span><strong>放心协作：</strong>这些约束都内置在当前项目包里，打开后自动生效，不需要手动记忆或反复叮嘱。</span>
+          <button type="button" class="mech-switch-link" data-mech-jump="flow">← 返回查看协作流程</button>
         </div>
       </div>
     </section>
@@ -1295,251 +1133,151 @@
         <div>
           <div class="section__title-wrap">
             <span class="section__num">03</span>
-            <h2>当前已验证的能力</h2>
+            <h2>测试样例（仅供参考）</h2>
           </div>
-          <p class="section__desc">以下 4 个不同复杂度的试跑样例均已在本地跑通，可直接点击体验实际还原度与交互深度。</p>
+          <p class="section__desc">以下样例主要用于验证流程生成效果与界面一致性，多数为模拟测试业务，并非正式业务流程，仅作界面效果参考。</p>
         </div>
       </div>
 
-      <div class="proto-grid">
-        <article class="proto-card">
-          <div class="proto-card__top">
-            <div class="proto-card__title">
-              <strong>营销活动统筹与核销</strong>
-              <span class="proto-tag">6 视图复合台</span>
-            </div>
-            <a class="proto-link" href="./?page=marketing-hub" data-url="?page=marketing-hub">打开预览 →</a>
-          </div>
-          <p>包含 ECharts 季度预算看板、场地排期甘特/日历视图、立项台账、左右分栏审批工作台、3 步新建向导与全周期详情页，支持 4 类角色视角切换。</p>
-        </article>
-
-        <article class="proto-card">
-          <div class="proto-card__top">
-            <div class="proto-card__title">
-              <strong>招商落位与租费测算</strong>
-              <span class="proto-tag">规则测算</span>
-            </div>
-            <a class="proto-link" href="./?page=leasing-floorplan" data-url="?page=leasing-floorplan">打开预览 →</a>
-          </div>
-          <p>楼层铺位落位矩阵联动铺位档案抽屉，支持多段年递增率与免租期实时测算、预算底价偏离预警及特批流转。</p>
-        </article>
-
-        <article class="proto-card">
-          <div class="proto-card__top">
-            <div class="proto-card__title">
-              <strong>商户销售日报核对</strong>
-              <span class="proto-tag">台账 + 抽屉</span>
-            </div>
-            <a class="proto-link" href="./?page=sales-daily" data-url="?page=sales-daily">打开预览 →</a>
-          </div>
-          <p>顶部指标卡联动筛查列表，支持抽屉内跟进记录留痕、补报登记、差异复核，以及专员编辑与经理只读视角隔离。</p>
-        </article>
-
-        <article class="proto-card">
-          <div class="proto-card__top">
-            <div class="proto-card__title">
-              <strong>巡检管理工作区</strong>
-              <span class="proto-tag">树表 + 配置</span>
-            </div>
-            <a class="proto-link" href="./?page=inspection&amp;section=plans" data-url="?page=inspection&amp;section=plans">打开预览 →</a>
-          </div>
-          <p>验证左树右表联动、动态巡检标准项编辑、多层级关联抽屉与工单执行流程，包含基础自动化回归用例。</p>
-        </article>
+      <div class="sample-strip" aria-label="流程测试样例入口">
+        <a class="sample-chip" href="./?page=tenant-breakeven" data-url="?page=tenant-breakeven">
+          <span>租户盈亏测算与预警（真实 PRD）</span>
+          <span class="sample-chip__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="sample-chip" href="./?page=marketing-hub" data-url="?page=marketing-hub">
+          <span>营销活动统筹与核销</span>
+          <span class="sample-chip__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="sample-chip" href="./?page=leasing-floorplan" data-url="?page=leasing-floorplan">
+          <span>招商落位与租费测算</span>
+          <span class="sample-chip__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="sample-chip" href="./?page=sales-daily" data-url="?page=sales-daily">
+          <span>商户销售日报核对</span>
+          <span class="sample-chip__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="sample-chip" href="./?page=inspection&amp;section=plans" data-url="?page=inspection&amp;section=plans">
+          <span>巡检管理工作区</span>
+          <span class="sample-chip__arrow" aria-hidden="true">→</span>
+        </a>
       </div>
-
-      <div class="edge-strip" aria-label="已覆盖的视觉与边缘态能力">
-        <span class="edge-strip__label">已覆盖边缘态：</span>
-        <span class="edge-pill">空态 / 无结果 / 失败</span>
-        <span class="edge-pill">0 值与 -- 空值区分</span>
-        <span class="edge-pill">必填与超限校验</span>
-        <span class="edge-pill">只读状态锁</span>
-        <span class="edge-pill">保存失败保留重试</span>
-        <span class="edge-pill">4px 间距与 20px 图标</span>
-      </div>
+      <p class="sample-note">以上页面数据均为本地模拟数据，后续可随真实需求试跑逐步替换。</p>
     </section>
 
-    <!-- 04 Limitations -->
-    <section id="limitations" class="section">
+    <!-- 04 Limits & Roadmap Combined -->
+    <section id="limits" class="section">
       <div class="section__head">
         <div>
           <div class="section__title-wrap">
             <span class="section__num">04</span>
-            <h2>当前不足与客观局限</h2>
+            <h2>当前局限与后续计划</h2>
           </div>
-          <p class="section__desc">如实列出目前阶段的短板，便于在试用前做好配合与范围判断。</p>
+          <p class="section__desc">如实说明现阶段还不够完善的地方，以及接下来优先补齐的方向。</p>
         </div>
       </div>
 
-      <div class="limit-grid">
-        <div class="limit-item">
-          <span class="limit-item__num">1</span>
-          <div>
-            <h3>业务领域口径沉淀仍很薄</h3>
-            <p>口径库 <code>domain.md</code> 目前仅记录「巡检计划」一条演示规则。招商、合同、财务、营运等正式术语与计算公式尚未沉淀，提需求时仍需写清核心口径，否则 AI 只能标出假设供确认。</p>
+      <div class="split-grid">
+        <div class="split-panel">
+          <div class="split-panel__head">
+            <span class="mini-dot is-warn" aria-hidden="true"></span>
+            <span>当前客观局限</span>
           </div>
+          <ul class="clean-list">
+            <li><span class="item-pill is-warn">口径</span><span>各业务域的正式术语与公式还在积累中，涉及计算规则时仍需在确认阶段核对清楚。</span></li>
+            <li><span class="item-pill is-warn">细节</span><span>信息密度较高的复杂页面，首版通常仍需 1～2 轮细节微调才能达到理想效果。</span></li>
+            <li><span class="item-pill is-warn">形态</span><span>静态预览包只能点选体验已有样例，不能直接在网页里输入需求生成新页面。</span></li>
+            <li><span class="item-pill is-warn">组件</span><span>少数低频交互（如复杂异步树、拖拽排班）尚未全量覆盖，按实际用到再补。</span></li>
+          </ul>
         </div>
-        <div class="limit-item">
-          <span class="limit-item__num">2</span>
-          <div>
-            <h3>复杂页面首版难以“一次到位”</h3>
-            <p>多区块或强信息密度的页面在首版生成后，局部间距亲密性、文案轻重或操作位置通常仍需 1～2 轮设计走查微调，才能收敛到理想视觉品质。</p>
+
+        <div class="split-panel">
+          <div class="split-panel__head">
+            <span class="mini-dot is-blue" aria-hidden="true"></span>
+            <span>后续优先完善</span>
           </div>
-        </div>
-        <div class="limit-item">
-          <span class="limit-item__num">3</span>
-          <div>
-            <h3>静态包仅支持“体验”，不支持网页自助生成</h3>
-            <p>分发静态构建包（约 5.7 MB）或预览链接时，可以完整点击体验已有样例，但无法直接在网页里输入需求生成新页；发起新试跑仍需在本机 AI 协作环境中操作。</p>
-          </div>
-        </div>
-        <div class="limit-item">
-          <span class="limit-item__num">4</span>
-          <div>
-            <h3>部分中低频组件边界态尚未穷举</h3>
-            <p>高频控件（输入、选择、表格、校验、上传导入、弹窗抽屉）已较完整；少数低频状态（复杂异步树、拖拽排班、细粒度日期/级联收纳等）按“业务用到再补”推进。</p>
-          </div>
-        </div>
-        <div class="limit-item is-wide">
-          <span class="limit-item__num">5</span>
-          <div>
-            <h3>尚未直接打通研发组件库发包</h3>
-            <p>虽然前端技术栈与研发一致（Vue 2 + Element UI 2.15），但当前工程仍是设计规范与原型验收环境，并非研发可直接 <code>npm install</code> 引用的正式组件包，进入研发实现时仍需结合规范与代码做工程适配。</p>
-          </div>
+          <ul class="clean-list">
+            <li><span class="item-pill is-p0">持续</span><span><strong>沉淀业务口径库：</strong>随真实需求试跑逐步积累各模块状态、权限与计算口径。</span></li>
+            <li><span class="item-pill is-p1">近期</span><span><strong>丰富首页与多视图组件：</strong>补充看板、工作台、日历与矩阵等多样化展示样式。</span></li>
+            <li><span class="item-pill is-p1">近期</span><span><strong>摸清适用边界：</strong>通过更多真实需求区分哪些适合直接跑原型、哪些仍需设计先定结构。</span></li>
+            <li><span class="item-pill is-p1">评估</span><span><strong>完善评估时机：</strong>按需补齐组件边界态，并评估<span class="term-tip" tabindex="0" data-tip="一套体验体检工具，会从基础规范、易用性、一致性、任务顺畅度、性能、模拟用户视角 6 个维度帮忙找体验问题，目前作为可选参考，不强制每次都跑。">UES 体验评估</span>的固定介入节点。</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 05 Roadmap -->
-    <section id="roadmap" class="section">
-      <div class="section__head">
-        <div>
-          <div class="section__title-wrap">
-            <span class="section__num">05</span>
-            <h2>后续待完善事项</h2>
-          </div>
-          <p class="section__desc">按对实际提效影响从高到低推进，不追求一次性铺全。</p>
-        </div>
-      </div>
-
-      <div class="roadmap-grid">
-        <div class="roadmap-card">
-          <span class="prio is-p0">P0 · 持续</span>
-          <h3>沉淀业务域口径</h3>
-          <p>随真实需求试跑逐步补齐各业务域的状态定义、计算口径与权限规则到 <code>domain.md</code>，减少重复说明。</p>
-        </div>
-        <div class="roadmap-card">
-          <span class="prio is-p1">P1 · 试用期</span>
-          <h3>收敛适用边界</h3>
-          <p>通过几轮真实需求测试，摸清哪些后台需求适合直接跑原型、哪些强定制交互仍应由 UI 先定结构。</p>
-        </div>
-        <div class="roadmap-card">
-          <span class="prio is-p1">P1 · 评估中</span>
-          <h3>边界态与 UES 定位</h3>
-          <p>按试跑缺口补全组件状态，并评估是否将 UES 体验体检固定在新业务首版交付前执行一次。</p>
-        </div>
-        <div class="roadmap-card">
-          <span class="prio is-p1">P1 · 持续</span>
-          <h3>完善首页与多视图组件</h3>
-          <p>逐步补充首页看板、业务工作台、日历/矩阵/图表等多形态视图组件，丰富页面布局与视觉样式表达。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 Onboarding -->
+    <!-- 05 Open & Assist -->
     <section id="onboarding" class="section">
       <div class="section__head">
         <div>
           <div class="section__title-wrap">
-            <span class="section__num">06</span>
-            <h2>上手方式与目录速查</h2>
+            <span class="section__num">05</span>
+            <h2>打开方式与协作辅助</h2>
           </div>
-          <p class="section__desc">可先独立浏览组件与样例，再在 Agent 中打开解压后的整个根目录，选取 1 个中等复杂度需求走完闭环。</p>
+          <p class="section__desc">按自己的使用场景选一种方式打开即可。</p>
         </div>
       </div>
 
-      <div class="steps-list">
-        <div class="step-item">
-          <span class="step-item__badge">1</span>
-          <div>
-            <h3>浏览现有规范与样例</h3>
-            <p>进入工作台查看组件规范、页面示例及上述 4 个试跑页，了解当前视觉还原度与交互范围。</p>
-          </div>
+      <div class="assist-grid">
+        <div class="assist-card">
+          <h3>只想看看现有样例（免装环境）</h3>
+          <p>完整解压后双击对应启动脚本即可打开工作台与全部样例：</p>
+          <p>Mac：<code>02-打开工作台(Mac双击).command</code>（首次若提示拦截，右键 → 打开即可）</p>
+          <p>Windows：<code>02-打开工作台(Windows双击).bat</code></p>
         </div>
-        <div class="step-item">
-          <span class="step-item__badge">2</span>
-          <div>
-            <h3>选取中等复杂度需求</h3>
-            <p>优先选择业务规则明确、包含 2～4 个核心页面或抽屉的 PC 后台需求；暂不建议用于硬件联动或自由画布类场景。</p>
-          </div>
-        </div>
-        <div class="step-item">
-          <span class="step-item__badge">3</span>
-          <div>
-            <h3>按参考项梳理需求要点</h3>
-            <p>写明使用角色、核心任务、状态 / 金额 / 权限规则及本期不做范围；不确定的页面形态可留空。</p>
-          </div>
-        </div>
-        <div class="step-item">
-          <span class="step-item__badge">4</span>
-          <div>
-            <h3>分阶段反馈问题</h3>
-            <p>方案阶段重点核对字段、规则与待确认项；原型阶段按具体位置提出调整意见，并区分业务口径问题与交互视觉问题。</p>
-          </div>
-        </div>
-      </div>
 
-      <div class="quickref-grid" aria-label="启动方式与目录速查">
-        <div class="quickref-card">
-          <h3>启动工作台与在 Agent 中使用</h3>
-          <p class="quickref-line">
-            <strong>免装环境看工作台：</strong>完整解压后，Mac 双击 <code>02-打开工作台(Mac双击).command</code>（首次遇拦截右键 → 打开）；Windows 双击 <code>02-打开工作台(Windows双击).bat</code>。
-          </p>
-          <p class="quickref-line">
-            <strong>在 Agent 中接入试跑：</strong>在 Agent 里通过<strong>「打开文件夹 / 打开工作区」</strong>选中解压后的<strong>整个根目录</strong>（不要直接拖入压缩包或单个文件，否则无法自动读取规范与组件库），打开后直接对话发送：
-          </p>
+        <div class="assist-card">
+          <h3>用 Agent 配合跑新需求或改页面</h3>
+          <p>在 Agent 工具里选「打开文件夹」，选中解压后的<span class="term-tip" tabindex="0" data-tip="一定要整包文件夹打开，而不是只拖某一个文档进来；这样工具才能自动看到里面的组件、图标和规范规则。">整个项目文件夹</span>，可以先发下面这句启动预览：</p>
           <div class="cmd-pill">
             <span class="cmd-pill__text" id="ai-start-cmd">帮我启动组件工作台的本地预览</span>
             <button type="button" class="btn-copy-inline" id="copy-start-cmd">复制</button>
           </div>
-          <p class="quickref-line" style="font-size: 12px; color: var(--color-ink-3);">
-            预览启动后，直接发送需求要点或走查批注（可附截图），Agent 会先出方案供确认再生成页面。
-          </p>
-        </div>
-
-        <div class="quickref-card">
-          <h3>文件夹目录速查（日常只需点前 3 项）</h3>
-          <ul class="dir-list">
-            <li class="dir-item">
-              <span class="dir-badge is-human">人用</span>
-              <span><code>01-使用说明.html</code>、<code>02-打开工作台(Mac / Windows)</code> — 查看说明与启动工作台。</span>
-            </li>
-            <li class="dir-item">
-              <span class="dir-badge is-ai">AI 读</span>
-              <span><code>AGENTS.md</code>、<code>domain.md</code>、<code>README.md</code>、<code>.agents/</code> — Agent 自动读取的规则、口径与技能。</span>
-            </li>
-            <li class="dir-item">
-              <span class="dir-badge is-eng">工程</span>
-              <span><code>outputs/ipmp-ui/</code>、<code>outputs/page-templates/</code>、<code>work/</code>、<code>assets/</code> — 源码、静态包、规范与试跑方案（无需手动翻看）。</span>
-            </li>
-          </ul>
+          <p>之后直接把需求文档或修改意见发进来就行，需要帮忙梳理重点时也可以打开工作台里的「需求填写参考」。</p>
         </div>
       </div>
 
+      <details class="fold-block">
+        <summary>
+          <span>查看文件夹里都有什么（平时只需要点前 3 项）</span>
+          <span class="fold-caret" aria-hidden="true">▸</span>
+        </summary>
+        <div class="fold-block__body">
+          <ul class="dir-list">
+            <li class="dir-item">
+              <span class="dir-badge is-human">直接点</span>
+              <span><code>01-使用说明.html</code>、<code>02-打开工作台(Mac / Windows)</code> — 查看本说明、启动预览工作台。</span>
+            </li>
+            <li class="dir-item">
+              <span class="dir-badge is-ai">自动读</span>
+              <span><code>AGENTS.md</code>、<code>domain.md</code>、<code>README.md</code>、<code>.agents/</code> — 供工具自动读取的规则与流程说明。</span>
+            </li>
+            <li class="dir-item">
+              <span class="dir-badge is-eng">工程包</span>
+              <span><code>outputs/</code>、<code>work/</code>、<code>assets/</code> — 存放组件代码、图标资源、规范文档与试跑方案。</span>
+            </li>
+          </ul>
+        </div>
+      </details>
+
       <div class="cta-bar">
         <div>
-          <strong>发起新试跑或走查</strong>
-          <span>前往工作台「业务试跑」区填写需求要点，或对照组件库与页面示例直接开展走查。</span>
+          <strong>去工作台看看或整理新需求</strong>
+          <span>可直接浏览组件规范、5 个业务样例，或使用「需求填写参考」快速整理要点。</span>
         </div>
-        <a class="btn btn--primary btn--lg" href="./#trials">前往填写需求参考</a>
+        <a class="btn btn--primary btn--lg" href="./#trials">打开工作台</a>
       </div>
     </section>
 
     <footer class="footer">
-      <span>DesignAI 商管平台（CloudAI-IPMP） · 数据口径基于工作区当前版本（2026-12）</span>
-      <span>点击「导出 PDF」可直接保存为 A4 排版文档便于分享</span>
+      <span>DesignAI 商管平台（CloudAI-IPMP） · 2026-12</span>
+      <span>点击右上角「导出 PDF」可保存为完整双栏排版文档（会自动展开流程与保障两部分）</span>
     </footer>
   </main>
 
+  <!-- Floating Tooltip -->
+  <div id="floating-tooltip" class="floating-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Offline file:// Modal -->
   <div id="offline-modal-backdrop" class="offline-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="offline-modal-title">
     <div class="offline-modal">
       <div class="offline-modal__head">
@@ -1547,10 +1285,10 @@
         <button type="button" class="offline-modal__close" id="offline-modal-close" aria-label="关闭弹窗">×</button>
       </div>
       <div class="offline-modal__body">
-        <p>本说明页可直接离线阅读；组件验收工作台与业务试跑页含本地图标与交互脚本，需通过本地预览服务打开。</p>
+        <p>本说明页可直接双击阅读；工作台和业务样例包含本地图标与交互脚本，需通过本地预览打开。</p>
         <div class="offline-modal__steps">
-          <div><strong>双击启动：</strong>Mac 点 <code>02-打开工作台(Mac双击).command</code>，Win 点 <code>02-打开工作台(Windows双击).bat</code>。</div>
-          <div><strong>在 Agent 中启动：</strong>通过「打开文件夹 / 打开工作区」载入解压后的整个根目录，发送「帮我启动组件工作台的本地预览」。</div>
+          <div><strong>免装环境：</strong>Mac 双击 <code>02-打开工作台(Mac双击).command</code>，Win 双击 <code>02-打开工作台(Windows双击).bat</code>。</div>
+          <div><strong>在 Agent 中启动：</strong>打开解压后的整个项目文件夹，发送「帮我启动组件工作台的本地预览」。</div>
         </div>
         <div class="offline-modal__url">目标地址：<span id="offline-modal-url">http://127.0.0.1:5173/</span></div>
       </div>
@@ -1563,6 +1301,7 @@
 
   <script>
     (function () {
+      /* Copy button */
       var copyBtn = document.getElementById("copy-start-cmd");
       var cmdEl = document.getElementById("ai-start-cmd");
       function copyText(text) {
@@ -1601,6 +1340,89 @@
         });
       }
 
+      /* Section 02 2-Tab switcher */
+      var mechTabs = Array.prototype.slice.call(document.querySelectorAll("[data-mech-target]"));
+      var mechPanels = {
+        flow: document.getElementById("mech-panel-flow"),
+        rules: document.getElementById("mech-panel-rules")
+      };
+      function activateMechTab(key, focusTab) {
+        if (!mechPanels[key]) return;
+        mechTabs.forEach(function (tab) {
+          var active = tab.getAttribute("data-mech-target") === key;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", String(active));
+          tab.setAttribute("tabindex", active ? "0" : "-1");
+          if (active && focusTab) tab.focus();
+        });
+        Object.keys(mechPanels).forEach(function (panelKey) {
+          if (mechPanels[panelKey]) mechPanels[panelKey].hidden = panelKey !== key;
+        });
+      }
+      mechTabs.forEach(function (tab, idx) {
+        tab.addEventListener("click", function () {
+          activateMechTab(tab.getAttribute("data-mech-target"), false);
+        });
+        tab.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            var nextIdx = (idx + (e.key === "ArrowRight" ? 1 : -1) + mechTabs.length) % mechTabs.length;
+            activateMechTab(mechTabs[nextIdx].getAttribute("data-mech-target"), true);
+          }
+        });
+      });
+      document.querySelectorAll("[data-mech-jump]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activateMechTab(btn.getAttribute("data-mech-jump"), false);
+          var sec = document.getElementById("mechanism");
+          if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      /* Floating hover/focus tooltip (auto-clamped inside viewport) */
+      var tooltip = document.getElementById("floating-tooltip");
+      var activeTipEl = null;
+      function positionTooltip(el) {
+        if (!tooltip || !el) return;
+        var rect = el.getBoundingClientRect();
+        tooltip.style.left = "0px";
+        tooltip.style.top = "0px";
+        var tipRect = tooltip.getBoundingClientRect();
+        var pad = 12;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        left = Math.max(pad, Math.min(left, window.innerWidth - tipRect.width - pad));
+        var top = rect.top - tipRect.height - 8;
+        if (top < 64) top = rect.bottom + 8;
+        tooltip.style.left = Math.round(left) + "px";
+        tooltip.style.top = Math.round(top) + "px";
+      }
+      function showTooltip(el) {
+        var text = el && el.getAttribute("data-tip");
+        if (!tooltip || !text) return;
+        activeTipEl = el;
+        tooltip.textContent = text;
+        tooltip.setAttribute("aria-hidden", "false");
+        tooltip.classList.add("is-open");
+        positionTooltip(el);
+      }
+      function hideTooltip() {
+        if (!tooltip) return;
+        activeTipEl = null;
+        tooltip.classList.remove("is-open");
+        tooltip.setAttribute("aria-hidden", "true");
+      }
+      document.querySelectorAll(".term-tip").forEach(function (el) {
+        el.addEventListener("mouseenter", function () { showTooltip(el); });
+        el.addEventListener("mouseleave", hideTooltip);
+        el.addEventListener("focus", function () { showTooltip(el); });
+        el.addEventListener("blur", hideTooltip);
+      });
+      window.addEventListener("scroll", function () {
+        if (activeTipEl) positionTooltip(activeTipEl);
+      }, { passive: true });
+      window.addEventListener("resize", hideTooltip);
+
+      /* Offline file:// link guard */
       if (window.location.protocol !== "file:") return;
       var backdrop = document.getElementById("offline-modal-backdrop");
       var goLink = document.getElementById("offline-modal-go");
